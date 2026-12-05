@@ -1,7 +1,7 @@
 import { Line } from "@react-three/drei";
 import { useEffect, useMemo } from "react";
 import { Color, Float32BufferAttribute, PlaneGeometry } from "three";
-import { MAP_HALF, terrainHeight, type Anchor } from "./heightfield";
+import { MAP_HALF, RIVER, terrainHeight, type Anchor } from "./heightfield";
 
 const SEGMENTS = 128;
 const LOW = new Color("#dfe6da");
@@ -9,8 +9,6 @@ const MID = new Color("#c4cfbb");
 const HIGH = new Color("#b3a98f");
 const SHORE = new Color("#e4ddc8");
 
-/** River course through Riverside and Old Market to the sea (illustrative). */
-const RIVER: [number, number][] = [[-480, -120], [-300, -40], [-120, 60], [-20, 160], [40, 300], [70, 480]];
 
 function riverPoints(anchors: Anchor[]): [number, number, number][] {
   const pts: [number, number, number][] = [];

@@ -251,3 +251,15 @@ ul { margin: 0; padding-left: 18px; }
 .map-route { padding: 1px 6px; white-space: nowrap; font: 600 12px/1.5 "Public Sans", system-ui, sans-serif; background: #fff; }
 .map-route--draft { color: var(--llm); border: 1px dashed var(--llm); }
 .map-route--approved { color: var(--ok); border: 1px solid var(--ok); }
+.map-flood { display: grid; gap: 4px; }
+.map-flood input { width: 100%; min-height: 32px; accent-color: var(--llm); }
+.map-fallback { display: grid; gap: 8px; }
+.map-fallback-note { padding: 8px 12px; background: #fff7e8; border-left: 4px solid var(--p1); font-weight: 600; }
+.map-fallback svg { width: 100%; height: auto; max-height: 72vh; border: 1px solid var(--rule); background: #e9eef2; }
+@media (max-width: 999px) { .map-canvas { height: 58vh; min-height: 320px; } }
+/* narrow screens: the map keeps its marks, the decisions and stock move to the panel below it */
+@media (min-width: 600px) { .map-narrow-only { display: none; } }
+@media (max-width: 599px) {
+  .map-canvas .map-seam { display: none; }
+  .map-depot .map-chip { display: none; }
+}

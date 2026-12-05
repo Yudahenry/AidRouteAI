@@ -140,3 +140,36 @@ describe("peopleText", () => {
     expect(peopleText({ kind: "unknown" })).toBe("People count unknown");
   });
 });
+
+describe("tourStops", () => {
+  const seamState = () => state([
+    cluster({ id: "a", priority: "P0_CRITICAL", need_categories: ["rescue"] }),
+    cluster({ id: "b", priority: "P0_CRITICAL", need_categories: ["rescue"], suggested_merge_cluster_id: "a",
+              suggested_merge_reason: "r" }),
+    cluster({ id: "c", location: NORTH, location_key: "north_district" }),
+  ], [plan({ id: "d", cluster_id: "c" })]);
+
+  it("opens on the merge seam, then a P0, then a dispatch, then the overview", async () => {
+    const { tourStops } = await import("./camera");
+    const m = toSituationModel(seamState());
+    const stops = tourStops(m);
+    expect(stops.map((s) => s.label)).toEqual(["Possible duplicate", "P0 incident", "Draft dispatch", "Overview"]);
+    const [a, b] = m.pillars;
+    expect(stops[0]?.target).toEqual({ x: ((a?.position.x ?? 0) + (b?.position.x ?? 0)) / 2,
+                                       z: ((a?.position.z ?? 0) + (b?.position.z ?? 0)) / 2 });
+  });
+
+  it("skips stops it has nothing to show for, and always ends on the overview", async () => {
+    const { tourStops } = await import("./camera");
+    const stops = tourStops(toSituationModel(state([cluster({ id: "x" })])));
+    expect(stops.map((s) => s.label)).toEqual(["Overview"]);
+  });
+
+  it("focusP0 picks the selected P0, else the first P0, else nothing", async () => {
+    const { focusP0 } = await import("./camera");
+    const m = toSituationModel(seamState());
+    expect(focusP0(m, "b")).toEqual(m.pillars[1]?.position);
+    expect(focusP0(m, "c")).toEqual(m.pillars[0]?.position);
+    expect(focusP0(toSituationModel(state([cluster({ id: "x" })])), null)).toBeNull();
+  });
+});

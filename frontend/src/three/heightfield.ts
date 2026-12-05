@@ -9,6 +9,8 @@ export type Anchor = { x: number; z: number; elevation: number };
 export const MAP_HALF = 500;
 /** The land falls into the sea south of this line. */
 export const SEA_START_Z = 430;
+/** River course through Riverside and Old Market to the sea (illustrative). */
+export const RIVER: [number, number][] = [[-480, -120], [-300, -40], [-120, 60], [-20, 160], [40, 300], [70, 480]];
 
 const NOISE_AMPLITUDE = 3; // meters, either way
 const NOISE_CELL = 110; // meters per noise cell

@@ -1,14 +1,17 @@
 import { Html, Line } from "@react-three/drei";
-import { useThree, type ThreeEvent } from "@react-three/fiber";
+import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { Color, CylinderGeometry, type InstancedMesh, Matrix4 } from "three";
+import { Color, CylinderGeometry, type Group, type InstancedMesh, Matrix4, type Mesh, type MeshBasicMaterial } from "three";
 import { PRIORITY_LABEL } from "../format";
 import { pillarHeight, type Pillar } from "./model";
+import { MOTION, useReducedMotion } from "./motion";
 import { INK, OK, PRIORITY_COLOR } from "./palette";
 
 const CORE_RADIUS = 6;
 const SHELL_RADIUS = 9;
 const UNKNOWN_HEIGHT = 8;
+const PULSE_S = 2.4;
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 export type PillarsProps = {
   pillars: Pillar[];
@@ -37,6 +40,10 @@ function Bodies({ pillars, baseOf, onSelect }: Omit<PillarsProps, "selectedId">)
   const core = useRef<InstancedMesh>(null);
   const shell = useRef<InstancedMesh>(null);
   const invalidate = useThree((s) => s.invalidate);
+  const reduced = useReducedMotion();
+  // pillars present when the map opened appear at full height; later ones grow in once
+  const born = useRef<Map<string, number> | null>(null);
+  const growing = useRef(false);
   const [coreGeo, shellGeo] = useMemo(() => {
     const c = new CylinderGeometry(CORE_RADIUS, CORE_RADIUS, 1, 20).translate(0, 0.5, 0);
     const s = new CylinderGeometry(SHELL_RADIUS, SHELL_RADIUS, 1, 20).translate(0, 0.5, 0);
@@ -44,16 +51,20 @@ function Bodies({ pillars, baseOf, onSelect }: Omit<PillarsProps, "selectedId">)
   }, []);
   useEffect(() => () => { coreGeo.dispose(); shellGeo.dispose(); }, [coreGeo, shellGeo]);
 
-  useLayoutEffect(() => {
+  const layout = (now: number) => {
     const m = new Matrix4();
     const color = new Color();
+    let still = false;
     pillars.forEach((p, i) => {
+      const t = Math.min(1, (now - (born.current?.get(p.clusterId) ?? -Infinity)) / MOTION.pillarGrowMs);
+      if (t < 1) still = true;
+      const g = Math.max(easeOut(t), 0.001);
       const base = baseOf(p);
       color.set(PRIORITY_COLOR[p.priority]);
-      m.makeScale(1, Math.max(coreHeight(p), 0.001), 1).setPosition(p.position.x, base, p.position.z);
+      m.makeScale(1, Math.max(coreHeight(p) * g, 0.001), 1).setPosition(p.position.x, base, p.position.z);
       core.current?.setMatrixAt(i, m);
       core.current?.setColorAt(i, color);
-      m.makeScale(1, shellHeight(p), 1).setPosition(p.position.x, base, p.position.z);
+      m.makeScale(1, shellHeight(p) * g, 1).setPosition(p.position.x, base, p.position.z);
       shell.current?.setMatrixAt(i, m);
       shell.current?.setColorAt(i, color);
     });
@@ -63,8 +74,18 @@ function Bodies({ pillars, baseOf, onSelect }: Omit<PillarsProps, "selectedId">)
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       mesh.computeBoundingSphere();
     }
+    growing.current = still;
     invalidate();
-  }, [pillars, baseOf, invalidate]);
+  };
+
+  useLayoutEffect(() => {
+    const now = performance.now();
+    if (born.current === null) born.current = new Map(pillars.map((p) => [p.clusterId, -Infinity]));
+    for (const p of pillars) if (!born.current.has(p.clusterId)) born.current.set(p.clusterId, reduced ? -Infinity : now);
+    layout(now);
+  });
+
+  useFrame(() => { if (growing.current) layout(performance.now()); });
 
   const pick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
@@ -106,8 +127,53 @@ function Cap({ pillar, top }: { pillar: Pillar; top: number }) {
   }
 }
 
+/** P0 ground rings breathe once every 2.4 s: the only ambient motion on the map. */
+function Pulse({ pillars, baseOf }: Pick<PillarsProps, "pillars" | "baseOf">) {
+  const rings = useRef<(Mesh | null)[]>([]);
+  const mats = useRef<(MeshBasicMaterial | null)[]>([]);
+  const p0 = pillars.filter((p) => p.priority === "P0_CRITICAL");
+  useFrame(({ clock, invalidate }) => {
+    if (p0.length === 0) return;
+    const phase = (clock.getElapsedTime() % PULSE_S) / PULSE_S;
+    for (const r of rings.current) r?.scale.setScalar(1 + phase * 1.6);
+    for (const m of mats.current) if (m) m.opacity = 0.55 * (1 - phase);
+    invalidate();
+  });
+  return (
+    <>
+      {p0.map((p, i) => (
+        <mesh key={p.clusterId} ref={(m) => { rings.current[i] = m; }} rotation-x={-Math.PI / 2}
+              position={[p.position.x, baseOf(p) + 0.4, p.position.z]}>
+          <ringGeometry args={[SHELL_RADIUS + 1, SHELL_RADIUS + 3, 32]} />
+          <meshBasicMaterial ref={(m) => { mats.current[i] = m; }} color={PRIORITY_COLOR.P0_CRITICAL} transparent depthWrite={false} />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
+function SelectRing({ pillar, base }: { pillar: Pillar; base: number }) {
+  const group = useRef<Group>(null);
+  const reduced = useReducedMotion();
+  const start = useRef(0);
+  useLayoutEffect(() => { start.current = performance.now(); }, [pillar.clusterId]);
+  useFrame(({ invalidate }) => {
+    const g = group.current;
+    if (!g) return;
+    const t = reduced ? 1 : Math.min(1, (performance.now() - start.current) / MOTION.selectionMs);
+    g.scale.setScalar(0.6 + 0.4 * easeOut(t));
+    if (t < 1) invalidate();
+  });
+  return (
+    <group ref={group} position={[pillar.position.x, base + 0.6, pillar.position.z]}>
+      <Line points={SELECT_RING} color={INK} lineWidth={3} />
+    </group>
+  );
+}
+
 export function Pillars({ pillars, baseOf, selectedId, onSelect }: PillarsProps) {
   const selected = pillars.find((p) => p.clusterId === selectedId);
+  const reduced = useReducedMotion();
   return (
     <group>
       <Bodies pillars={pillars} baseOf={baseOf} onSelect={onSelect} />
@@ -127,10 +193,8 @@ export function Pillars({ pillars, baseOf, selectedId, onSelect }: PillarsProps)
           </group>
         );
       })}
-      {selected && (
-        <Line points={SELECT_RING} position={[selected.position.x, baseOf(selected) + 0.6, selected.position.z]}
-              color={INK} lineWidth={3} />
-      )}
+      {!reduced && <Pulse pillars={pillars} baseOf={baseOf} />}
+      {selected && <SelectRing pillar={selected} base={baseOf(selected)} />}
     </group>
   );
 }
