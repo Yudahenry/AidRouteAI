@@ -1,13 +1,13 @@
 {
-  "_note": "Synthetic gazetteer of fictional places, created and labeled by the AidRoute team.",
+  "_note": "Synthetic gazetteer of fictional places, created and labeled by the AidRoute team. x/z are meters on a 1000 x 1000 local grid with the origin at the center; elevation in meters (0-60).",
   "locations": {
-    "north_district":  ["north district", "northern district", "north dist"],
-    "riverside":       ["riverside", "river side", "riverbank", "river bank"],
-    "harbor":          ["harbor", "harbour", "port area", "dockyard", "docks"],
-    "central":         ["city center", "city centre", "downtown", "central square"],
-    "east_valley":     ["east valley", "eastern valley"],
-    "hill_town":       ["hill town", "hilltown", "upper ridge"],
-    "coastal_village": ["coastal village", "fishing village", "seaside village"],
-    "old_market":      ["old market", "pasar lama", "market quarter"]
+    "north_district":  {"name": "North District",  "x":  -60, "z": -300, "elevation":  8, "terrain": "lowland", "aliases": ["north district", "northern district", "north dist"]},
+    "riverside":       {"name": "Riverside",       "x": -120, "z":   60, "elevation":  2, "terrain": "river",   "aliases": ["riverside", "river side", "riverbank", "river bank"]},
+    "harbor":          {"name": "Harbor",          "x":  320, "z":  260, "elevation":  1, "terrain": "coast",   "aliases": ["harbor", "harbour", "port area", "dockyard", "docks"]},
+    "central":         {"name": "City Center",     "x":   40, "z":  -40, "elevation": 10, "terrain": "lowland", "aliases": ["city center", "city centre", "downtown", "central square"]},
+    "east_valley":     {"name": "East Valley",     "x":  330, "z": -220, "elevation": 18, "terrain": "hill",    "aliases": ["east valley", "eastern valley"]},
+    "hill_town":       {"name": "Hill Town",       "x": -330, "z": -260, "elevation": 52, "terrain": "hill",    "aliases": ["hill town", "hilltown", "upper ridge"]},
+    "coastal_village": {"name": "Coastal Village", "x":  120, "z":  400, "elevation":  2, "terrain": "coast",   "aliases": ["coastal village", "fishing village", "seaside village"]},
+    "old_market":      {"name": "Old Market",      "x":  -20, "z":  160, "elevation":  5, "terrain": "river",   "aliases": ["old market", "pasar lama", "market quarter"]}
   }
 }

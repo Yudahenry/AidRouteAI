@@ -3,6 +3,7 @@ import uuid
 from fastapi import APIRouter, Depends
 
 from .. import db
+from ..pipeline.gate import location_info
 from ..seed import ensure_posts_seeded
 from ..session import outage, require_session
 
@@ -38,6 +39,8 @@ def load_state(conn, sid: uuid.UUID) -> dict:
     ).fetchall()
     for row in [*clusters, *plans]:
         row.pop("session_id", None)
+    for row in [*clusters, *posts]:
+        row["location"] = location_info(row["location_key"])  # same gazetteer the gate used
     return {
         "clusters": clusters,
         "plans": plans,

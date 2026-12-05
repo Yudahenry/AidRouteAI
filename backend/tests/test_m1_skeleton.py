@@ -79,3 +79,14 @@ def test_demo_seed_builds_the_scenario(client, session_headers):
     assert any(c["verification_status"] == "NEEDS_FIELD_CHECK" for c in clusters)  # "near the big bridge"
     assert all(c["priority"] != "P0_CRITICAL" for c in clusters if "school shelter" in c["reports"][0]["text"])
     assert len(s["plans"]) >= 4
+
+
+def test_state_attaches_map_location_to_clusters_and_posts(client, session_headers):
+    client.post("/v1/demo/seed", headers=session_headers)
+    s = client.get("/v1/state", headers=session_headers).json()
+    riverside = next(c for c in s["clusters"] if c["location_key"] == "riverside")
+    assert riverside["location"] == {"key": "riverside", "name": "Riverside", "x": -120, "z": 60,
+                                     "elevation": 2, "terrain": "river"}
+    unplaced = [c for c in s["clusters"] if c["location_key"] is None]
+    assert unplaced and all(c["location"] is None for c in unplaced)
+    assert all(p["location"]["key"] == p["location_key"] for p in s["posts"])

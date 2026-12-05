@@ -83,9 +83,22 @@ class GateResult:
 
 
 @lru_cache
+def locations() -> dict[str, dict]:
+    return json.loads((DATA_DIR / "locations.json").read_text(encoding="utf-8"))["locations"]
+
+
+def location_info(key: str | None) -> dict | None:
+    """Map position of a location_key for the situation map; None when the location is unknown."""
+    loc = locations().get(key) if key else None
+    if loc is None:
+        return None
+    return {"key": key, "name": loc["name"], "x": loc["x"], "z": loc["z"],
+            "elevation": loc["elevation"], "terrain": loc["terrain"]}
+
+
+@lru_cache
 def _aliases() -> list[tuple[str, str]]:
-    data = json.loads((DATA_DIR / "locations.json").read_text(encoding="utf-8"))["locations"]
-    pairs = [(alias, key) for key, aliases in data.items() for alias in [key.replace("_", " "), *aliases]]
+    pairs = [(alias, key) for key, loc in locations().items() for alias in [key.replace("_", " "), *loc["aliases"]]]
     return sorted(pairs, key=lambda p: -len(p[0]))  # longest alias wins on overlap
 
 

@@ -199,7 +199,7 @@ export function App() {
             <h2 id="posts">Relief posts</h2>
             {[...postsByName.entries()].map(([name, rows]) => (
               <table key={name} className="stock">
-                <caption>{name} <span className="muted">{place(rows[0].location_key)}</span></caption>
+                <caption>{name} <span className="muted">{place(rows[0]?.location_key ?? null)}</span></caption>
                 <tbody>
                   {rows.map((p) => (
                     <tr key={p.id}><th scope="row">{item(p.item)}</th><td className="num">{p.quantity}</td></tr>

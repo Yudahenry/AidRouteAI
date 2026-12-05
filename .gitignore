@@ -10,3 +10,4 @@ frontend/dist/
 .venv/
 backend/.venv/
 *.local
+*.tsbuildinfo

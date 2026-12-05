@@ -12,7 +12,7 @@ export const VERIFICATION_LABEL: Record<Verification, string> = {
 };
 
 export const place = (key: string | null) =>
-  key ? key.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ") : "Location unknown";
+  key ? key.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") : "Location unknown";
 
 export const item = (key: string) => key.replace(/_/g, " ");
 
