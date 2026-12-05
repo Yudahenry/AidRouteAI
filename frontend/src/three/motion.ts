@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 export const MOTION = {
   pillarGrowMs: 300,
   selectionMs: 150,
+  routeMarkerMs: 1600,
 } as const;
 
 const query = "(prefers-reduced-motion: reduce)";

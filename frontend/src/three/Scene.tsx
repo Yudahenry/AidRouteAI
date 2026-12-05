@@ -1,10 +1,13 @@
 import { MapControls, Stats } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useCallback, useMemo } from "react";
+import type { Actions } from "../components/Incident";
 import { Depots } from "./Depots";
 import { FloodPlane } from "./FloodPlane";
 import type { SituationModel } from "./model";
 import { Pillars } from "./Pillars";
+import { Routes } from "./Routes";
+import { Seam } from "./Seam";
 import { Terrain } from "./Terrain";
 import { terrainHeight, type Anchor } from "./heightfield";
 import type { MapLocation } from "../types";
@@ -14,8 +17,7 @@ const DEBUG = typeof window !== "undefined" && new URLSearchParams(window.locati
 
 export type SceneProps = {
   model: SituationModel;
-  selectedId: string | null;
-  onSelect: (clusterId: string) => void;
+  actions: Actions;
   floodLevel: number;
 };
 
@@ -29,10 +31,10 @@ function useAnchors(model: SituationModel): Anchor[] {
   return useMemo(() => [...locations.values()].map(({ x, z, elevation }) => ({ x, z, elevation })), [key]);
 }
 
-export function Scene({ model, selectedId, onSelect, floodLevel }: SceneProps) {
+export function Scene({ model, actions, floodLevel }: SceneProps) {
   const anchors = useAnchors(model);
-  const baseOf = useCallback((o: { position: { x: number; z: number } }) =>
-    Math.max(terrainHeight(o.position.x, o.position.z, anchors), 0), [anchors]);
+  const heightAt = useCallback((x: number, z: number) => Math.max(terrainHeight(x, z, anchors), 0), [anchors]);
+  const baseOf = useCallback((o: { position: { x: number; z: number } }) => heightAt(o.position.x, o.position.z), [heightAt]);
 
   return (
     <Canvas frameloop="demand" dpr={[1, 1.75]} camera={{ position: [240, 480, 640], fov: 40, near: 5, far: 4000 }}
@@ -42,7 +44,9 @@ export function Scene({ model, selectedId, onSelect, floodLevel }: SceneProps) {
       <directionalLight position={[300, 600, 200]} intensity={1.6} />
       <Terrain anchors={anchors} />
       <FloodPlane level={floodLevel} />
-      <Pillars pillars={model.pillars} baseOf={baseOf} selectedId={selectedId} onSelect={onSelect} />
+      <Pillars pillars={model.pillars} baseOf={baseOf} selectedId={actions.selectedId} onSelect={actions.select} />
+      <Seam merges={model.merges} pillars={model.pillars} baseOf={baseOf} actions={actions} />
+      <Routes routes={model.routes} proposed={model.proposed} heightAt={heightAt} />
       <Depots depots={model.depots} baseOf={baseOf} />
       <MapControls makeDefault target={[0, 0, 40]} minPolarAngle={deg(20)} maxPolarAngle={deg(65)}
                    minDistance={150} maxDistance={1500} enableDamping={false} />

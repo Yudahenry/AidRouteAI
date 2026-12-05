@@ -240,3 +240,14 @@ ul { margin: 0; padding-left: 18px; }
   color: var(--ink); background: rgba(255, 255, 255, 0.92); border: 1px solid var(--rule);
 }
 .map-chip--more { color: var(--muted); }
+
+/* the seam on the map: same decision, same words as the 2D board */
+.map-seam {
+  width: max-content; max-width: 230px; padding: 6px 8px; font-size: var(--fs-sm); line-height: 1.4;
+  background: #fbeef0; border: 2px dashed var(--p0); color: var(--ink);
+}
+.map-seam-actions { display: flex; gap: 6px; margin-top: 6px; }
+.map-seam .btn { min-height: 36px; padding: 0 10px; }
+.map-route { padding: 1px 6px; white-space: nowrap; font: 600 12px/1.5 "Public Sans", system-ui, sans-serif; background: #fff; }
+.map-route--draft { color: var(--llm); border: 1px dashed var(--llm); }
+.map-route--approved { color: var(--ok); border: 1px solid var(--ok); }

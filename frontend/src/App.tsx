@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api } from "./api";
+import { approvePlan } from "./approve";
 import { IncidentCard, MergePair, type Actions } from "./components/Incident";
 import { item, place } from "./format";
 import { sessionId } from "./session";
@@ -62,7 +63,6 @@ export function App() {
   const [source, setSource] = useState("");
   const [view, setView] = useState<View>("board");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const approveKeys = useRef(new Map<string, string>()); // one Idempotency-Key per approve intent
   const seen = useRef<Set<string> | null>(null);
 
   const refresh = useCallback(async () => {
@@ -118,17 +118,10 @@ export function App() {
     selectedId,
     select: setSelectedId,
     approve: (plan) => {
-      const keys = approveKeys.current;
-      const key = keys.get(plan.id) ?? crypto.randomUUID();
-      keys.set(plan.id, key);
       setBusy((b) => new Set(b).add(plan.id));
-      api.approve(plan.id, key)
-        .then((r) => {
-          keys.delete(plan.id);
-          setToast({ kind: "ok", text: r.message });
-        })
+      approvePlan(plan.id) // same path, same Idempotency-Key rules, in the 2D board and the 3D map
+        .then((r) => setToast({ kind: "ok", text: r.message }))
         .catch((e) => {
-          if (!(e instanceof ApiError) || e.status !== 0) keys.delete(plan.id); // network error: retry reuses the key
           setToast({ kind: "error", text: e instanceof ApiError ? e.message : "Approval failed. Try again." });
         })
         .finally(() => {
@@ -200,7 +193,7 @@ export function App() {
 
       {view === "map" ? (
         <Suspense fallback={<p className="map-loading">Loading the 3D map…</p>}>
-          {state ? <SituationView state={state} selectedId={selectedId} onSelect={setSelectedId} />
+          {state ? <SituationView state={state} actions={actions} />
                  : <p className="map-loading">{loadError ?? "Loading the board…"}</p>}
         </Suspense>
       ) : (
