@@ -28,7 +28,7 @@ def items_for_need(need: str) -> list[str]:
 
 def estimate_need(item: str, min_people: int | None, max_people: int | None, priority: str) -> dict:
     spec = catalog()[item]
-    assumptions = [f"{spec['per_person']} {item} per person (configurable demo assumption)"]
+    assumptions = [f"{spec['per_person']} {item.replace('_', ' ')} per person (configurable demo assumption)"]
     if max_people is None:
         people = ratios()["default_people_when_unknown"]
         assumptions.append(f"people count unknown: assumed {people}")

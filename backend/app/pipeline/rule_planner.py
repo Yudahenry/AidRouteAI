@@ -16,14 +16,14 @@ def build_rule_plan(cluster: dict, posts: list[dict]) -> Proposal | None:
             if enough:
                 post = enough[0]
                 return Proposal(post["id"], item, est["quantity"],
-                                f"Rule plan: top need '{need}', {est['quantity']} {item} for {est['people']} people "
+                                f"Top need '{need}': {est['quantity']} {item.replace('_', ' ')} for {est['people']} people "
                                 f"({est['people_basis']}) from {post['name']}.", est["assumptions"])
             if stocked and (partial is None or stocked[0]["quantity"] > partial[0]["quantity"]):
                 partial = (max(stocked, key=lambda p: p["quantity"]), est)
         if partial:  # no post covers the top need fully: send what the best post has
             post, est = partial
             return Proposal(post["id"], post["item"], post["quantity"],
-                            f"Rule plan: partial dispatch, {post['quantity']} of {est['quantity']} {post['item']} "
+                            f"Partial dispatch: {post['quantity']} of {est['quantity']} {post['item'].replace('_', ' ')} "
                             f"needed, from {post['name']}.",
                             [*est["assumptions"], f"partial: only {post['quantity']} in stock at the best post"])
     return None

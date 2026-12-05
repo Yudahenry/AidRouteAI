@@ -151,3 +151,14 @@ def test_report_validation_is_422(client, session_headers):
     assert r.status_code == 422 and r.json()["error"]["code"] == "VALIDATION_ERROR"
     r = client.post("/v1/reports", headers=session_headers, json={"text": "x" * 2001, "source": "x"})
     assert r.status_code == 422
+
+
+def test_keep_separate_clears_the_suggestion_and_keeps_both(client, session_headers):
+    post(client, session_headers, "Riverside: family of 5 trapped on roof, need boat rescue.", "hotline-1")
+    b = post(client, session_headers, "Riverside: 5 people trapped on a rooftop, send rescue boat.", "radio-2")
+    r = client.post(f"/v1/clusters/{b['cluster']['id']}/dismiss-merge", headers=session_headers)
+    assert r.status_code == 200, r.text
+    assert r.json()["cluster"]["suggested_merge_cluster_id"] is None
+    assert len(client.get("/v1/state", headers=session_headers).json()["clusters"]) == 2
+    again = client.post(f"/v1/clusters/{b['cluster']['id']}/dismiss-merge", headers=session_headers)
+    assert again.status_code == 409 and again.json()["error"]["code"] == "NO_MERGE_SUGGESTION"

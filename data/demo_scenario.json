@@ -1,0 +1,12 @@
+{
+  "_note": "Synthetic demo data, created and labeled by the AidRoute team.",
+  "reports": [
+    {"text": "Riverside: family of 5 trapped on their roof, water rising fast, need boat rescue now.", "source": "hotline-07"},
+    {"text": "Riverside: 8 to 15 people stuck on a rooftop near the bridge, water still rising, send rescue boat.", "source": "radio-ham-2"},
+    {"text": "No one is trapped at the Riverside school shelter, but we need drinking water for 80 people.", "source": "shelter-lead-rs"},
+    {"text": "Riverside school shelter has no drinking water left, about 80 residents waiting.", "source": "volunteer-mira"},
+    {"text": "Hill Town clinic: dialysis patients cannot get treatment, power is out, 6 patients.", "source": "clinic-ht"},
+    {"text": "Harbor cold storage needs a generator, fish will spoil.", "source": "fish-coop"},
+    {"text": "Need water and food for about 50 people near the big bridge.", "source": "sms-6620"}
+  ]
+}

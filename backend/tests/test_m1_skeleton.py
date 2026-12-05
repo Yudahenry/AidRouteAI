@@ -67,3 +67,15 @@ def test_schema_rejects_negative_stock(client, session_headers):
         with db.tx() as conn:
             conn.execute("UPDATE relief_posts SET quantity = -1 WHERE session_id = %s",
                          (uuid.UUID(session_headers["X-Session-ID"]),))
+
+
+def test_demo_seed_builds_the_scenario(client, session_headers):
+    assert client.post("/v1/demo/seed", headers=session_headers).json() == {"submitted": 7}
+    s = client.get("/v1/state", headers=session_headers).json()
+    clusters = s["clusters"]
+    assert clusters[0]["priority"] == "P0_CRITICAL"
+    assert any(c["suggested_merge_cluster_id"] for c in clusters)  # the two Riverside rooftop reports
+    assert any(c["verification_status"] == "CORROBORATED" for c in clusters)  # the school shelter pair
+    assert any(c["verification_status"] == "NEEDS_FIELD_CHECK" for c in clusters)  # "near the big bridge"
+    assert all(c["priority"] != "P0_CRITICAL" for c in clusters if "school shelter" in c["reports"][0]["text"])
+    assert len(s["plans"]) >= 4
