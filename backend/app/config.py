@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     groq_model: str = ""
     groq_fallback_model: str = ""
     allowed_origins: str = "http://localhost:5173"
-    dedup_threshold: float = 0.45
+    dedup_threshold: float = 0.35  # tuned on data/calibration_set.json only, see eval/calibration_sweep.txt
     log_level: str = "INFO"
     rate_limit_per_min: int = 30
     data_dir: Path = REPO_ROOT / "data"
