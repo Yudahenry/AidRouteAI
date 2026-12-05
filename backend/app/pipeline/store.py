@@ -11,11 +11,11 @@ from ..config import get_settings
 from ..errors import AppError, not_found
 from . import dedup, gate
 from .traces import write_trace
-from .verify import evidence_status, fallback_questions, fallback_summary
+from .verify import VerifyResult, evidence_status, fallback_questions, fallback_summary
 
 CLUSTER_SQL = """
 SELECT c.id, c.priority, c.location_key, c.need_categories, c.min_people, c.max_people,
-       c.verification_status, c.clarification_questions, c.summary, c.suggested_merge_cluster_id,
+       c.verification_status, c.clarification_questions, c.summary, c.summary_source, c.suggested_merge_cluster_id,
        c.suggested_merge_reason, c.merged_into_id, c.created_at,
        COALESCE((SELECT jsonb_agg(to_jsonb(r) - 'session_id' ORDER BY r.created_at)
                  FROM raw_reports r WHERE r.cluster_id = c.id), '[]') AS reports
@@ -57,7 +57,8 @@ def _insert_cluster(conn, sid, g: dict, suggestion: dedup.Decision | None = None
     ).fetchone()["id"]
 
 
-def recompute_cluster(conn, sid, cid, llm_ok: bool = False) -> None:
+def recompute_cluster(conn, sid, cid) -> None:
+    """Re-derive priority, needs, range and status from the cluster's reports. Never calls the LLM."""
     reports = conn.execute(
         "SELECT priority, source, text, normalized FROM raw_reports WHERE session_id = %s AND cluster_id = %s"
         " ORDER BY created_at",
@@ -68,9 +69,16 @@ def recompute_cluster(conn, sid, cid, llm_ok: bool = False) -> None:
          "people_max": r["normalized"].get("people_max"), "need_categories": r["normalized"].get("need_categories", [])}
         for r in reports
     ])
-    loc = conn.execute("SELECT location_key FROM incident_clusters WHERE id = %s", (cid,)).fetchone()["location_key"]
+    c = conn.execute("SELECT location_key, summary_source, clarification_questions FROM incident_clusters"
+                     " WHERE id = %s", (cid,)).fetchone()
+    loc, llm_ok = c["location_key"], c["summary_source"] == "llm"
     status = evidence_status(agg.distinct_sources, loc is not None, bool(agg.need_categories), llm_ok)
-    questions = fallback_questions(loc is not None, bool(agg.need_categories)) if status == "NEEDS_FIELD_CHECK" else []
+    if llm_ok and c["clarification_questions"]:
+        questions = c["clarification_questions"]
+    elif status == "NEEDS_FIELD_CHECK":
+        questions = fallback_questions(loc is not None, bool(agg.need_categories))
+    else:
+        questions = []
     conn.execute(
         "UPDATE incident_clusters SET priority=%s, need_categories=%s, min_people=%s, max_people=%s,"
         " verification_status=%s, clarification_questions=%s, summary=COALESCE(summary, %s)"
@@ -80,7 +88,28 @@ def recompute_cluster(conn, sid, cid, llm_ok: bool = False) -> None:
     )
 
 
-def ingest_report(conn, sid: uuid.UUID, text: str, source: str) -> dict:
+def apply_verify(conn, sid: uuid.UUID, cid, res: VerifyResult, report_id=None) -> None:
+    """Store the F3 result (LLM summary or deterministic fallback), then recompute status by code."""
+    if res.llm_ok:
+        conn.execute(
+            "UPDATE incident_clusters SET summary = %s, summary_source = 'llm', clarification_questions = %s"
+            " WHERE session_id = %s AND id = %s",
+            (res.summary, Jsonb(res.questions), sid, cid),
+        )
+    else:
+        conn.execute("UPDATE incident_clusters SET summary_source = 'fallback' WHERE session_id = %s AND id = %s",
+                     (sid, cid))
+    recompute_cluster(conn, sid, cid)
+    status = conn.execute("SELECT verification_status FROM incident_clusters WHERE id = %s", (cid,)).fetchone()
+    write_trace(conn, sid, "verify", report_id=report_id, cluster_id=cid, model=res.model,
+                latency_ms=res.latency_ms, error=res.error,
+                input={"llm_used": res.error != "outage"},
+                output={"summary": res.summary, "questions": res.questions, "llm_ok": res.llm_ok,
+                        "status_by_code": status["verification_status"], **res.detail})
+
+
+def ingest_report(conn, sid: uuid.UUID, text: str, source: str) -> tuple[uuid.UUID, uuid.UUID]:
+    """F1 + F2. Returns (report_id, cluster_id); F3 runs after this transaction commits."""
     t0 = time.perf_counter()
     g = gate.classify(text)
     norm = g.normalized()
@@ -120,10 +149,10 @@ def ingest_report(conn, sid: uuid.UUID, text: str, source: str) -> dict:
                        "threshold": get_settings().dedup_threshold, "candidates": d.scores},
                 output={"action": d.action, "cluster_id": str(cid), "reason": d.reason,
                         "similarity": round(d.similarity, 3)})
-    return {"report": fetch_report(conn, sid, rid), "cluster": fetch_cluster(conn, sid, cid), "plan": None}
+    return rid, cid
 
 
-def unmerge_report(conn, sid: uuid.UUID, rid) -> dict:
+def unmerge_report(conn, sid: uuid.UUID, rid) -> tuple[uuid.UUID, uuid.UUID]:
     t0 = time.perf_counter()
     report = fetch_report(conn, sid, rid)
     old_cid = report["cluster_id"]
@@ -136,10 +165,10 @@ def unmerge_report(conn, sid: uuid.UUID, rid) -> dict:
     recompute_cluster(conn, sid, new_cid)
     write_trace(conn, sid, "dedup", report_id=rid, cluster_id=new_cid, latency_ms=_ms(t0),
                 input={"action": "unmerge", "from_cluster": str(old_cid)}, output={"new_cluster": str(new_cid)})
-    return {"old_cluster": fetch_cluster(conn, sid, old_cid), "new_cluster": fetch_cluster(conn, sid, new_cid)}
+    return old_cid, new_cid
 
 
-def accept_merge(conn, sid: uuid.UUID, cid) -> dict:
+def accept_merge(conn, sid: uuid.UUID, cid) -> uuid.UUID:
     t0 = time.perf_counter()
     src = fetch_cluster(conn, sid, cid)
     if src["merged_into_id"] is not None:
@@ -169,4 +198,9 @@ def accept_merge(conn, sid: uuid.UUID, cid) -> dict:
                 input={"action": "accept_merge", "from_cluster": str(cid)},
                 output={"merged_into": str(target), "reason": src["suggested_merge_reason"]})
     # re-planning the merged cluster is wired in M4 (planner)
-    return {"cluster": fetch_cluster(conn, sid, target)}
+    return target
+
+
+def cluster_texts(conn, sid: uuid.UUID, cid) -> list[str]:
+    return [r["text"] for r in conn.execute(
+        "SELECT text FROM raw_reports WHERE session_id = %s AND cluster_id = %s ORDER BY created_at", (sid, cid))]
