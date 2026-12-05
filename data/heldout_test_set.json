@@ -1,0 +1,1502 @@
+[
+  {
+    "id": 1,
+    "source": "Hotline-0",
+    "text": "Roof collapsed at North District elementary school Annex A, 4 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-0-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 2,
+    "source": "Radio-0",
+    "text": "Roof collapsed at North District market hall Block B, 7 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-0-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 3,
+    "source": "Hotline-1",
+    "text": "Flash flood swept South District riverside homes near Pier 1, 5 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-1-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 4,
+    "source": "Radio-1",
+    "text": "Flash flood hit South District nursing facility on Oak Street, 10 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-1-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 5,
+    "source": "Hotline-2",
+    "text": "Clinic in East Harbor East Wing ran out of oxygen for 6 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-2-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 6,
+    "source": "Radio-2",
+    "text": "Clinic in East Harbor South Ward ran out of insulin and oxygen for 13 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-2-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 7,
+    "source": "Hotline-3",
+    "text": "Roof collapsed at West Valley elementary school Annex A, 7 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-3-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 8,
+    "source": "Radio-3",
+    "text": "Roof collapsed at West Valley market hall Block B, 16 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-3-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 9,
+    "source": "Hotline-4",
+    "text": "Flash flood swept Central Hub riverside homes near Pier 1, 8 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-4-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 10,
+    "source": "Radio-4",
+    "text": "Flash flood hit Central Hub nursing facility on Oak Street, 19 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-4-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 11,
+    "source": "Hotline-5",
+    "text": "Clinic in Riverbank Zone East Wing ran out of oxygen for 9 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-5-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 12,
+    "source": "Radio-5",
+    "text": "Clinic in Riverbank Zone South Ward ran out of insulin and oxygen for 7 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-5-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 13,
+    "source": "Hotline-6",
+    "text": "Roof collapsed at Hilltop Sector elementary school Annex A, 10 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-6-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 14,
+    "source": "Radio-6",
+    "text": "Roof collapsed at Hilltop Sector market hall Block B, 10 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-6-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 15,
+    "source": "Hotline-7",
+    "text": "Flash flood swept North District riverside homes near Pier 1, 11 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-7-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 16,
+    "source": "Radio-7",
+    "text": "Flash flood hit North District nursing facility on Oak Street, 13 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-7-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 17,
+    "source": "Hotline-8",
+    "text": "Clinic in South District East Wing ran out of oxygen for 12 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-8-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 18,
+    "source": "Radio-8",
+    "text": "Clinic in South District South Ward ran out of insulin and oxygen for 16 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-8-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 19,
+    "source": "Hotline-9",
+    "text": "Roof collapsed at East Harbor elementary school Annex A, 13 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-9-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 20,
+    "source": "Radio-9",
+    "text": "Roof collapsed at East Harbor market hall Block B, 19 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-9-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 21,
+    "source": "Hotline-10",
+    "text": "Flash flood swept West Valley riverside homes near Pier 1, 14 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-10-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 22,
+    "source": "Radio-10",
+    "text": "Flash flood hit West Valley nursing facility on Oak Street, 7 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-10-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 23,
+    "source": "Hotline-11",
+    "text": "Clinic in Central Hub East Wing ran out of oxygen for 15 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-11-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 24,
+    "source": "Radio-11",
+    "text": "Clinic in Central Hub South Ward ran out of insulin and oxygen for 10 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-11-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 25,
+    "source": "Hotline-12",
+    "text": "Roof collapsed at Riverbank Zone elementary school Annex A, 4 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-12-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 26,
+    "source": "Radio-12",
+    "text": "Roof collapsed at Riverbank Zone market hall Block B, 13 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-12-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 27,
+    "source": "Hotline-13",
+    "text": "Flash flood swept Hilltop Sector riverside homes near Pier 1, 5 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-13-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 28,
+    "source": "Radio-13",
+    "text": "Flash flood hit Hilltop Sector nursing facility on Oak Street, 16 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-13-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 29,
+    "source": "Hotline-14",
+    "text": "Clinic in North District East Wing ran out of oxygen for 6 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-14-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 30,
+    "source": "Radio-14",
+    "text": "Clinic in North District South Ward ran out of insulin and oxygen for 19 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-14-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 31,
+    "source": "Hotline-15",
+    "text": "Roof collapsed at South District elementary school Annex A, 7 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-15-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 32,
+    "source": "Radio-15",
+    "text": "Roof collapsed at South District market hall Block B, 7 people trapped inside needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-15-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 33,
+    "source": "Hotline-16",
+    "text": "Flash flood swept East Harbor riverside homes near Pier 1, 8 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-16-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 34,
+    "source": "Radio-16",
+    "text": "Flash flood hit East Harbor nursing facility on Oak Street, 10 elderly residents need immediate evacuation.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-16-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 35,
+    "source": "Hotline-17",
+    "text": "Clinic in West Valley East Wing ran out of oxygen for 9 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-17-A",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 36,
+    "source": "Radio-17",
+    "text": "Clinic in West Valley South Ward ran out of insulin and oxygen for 13 infants, medical emergency.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "p0-grp-17-B",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 37,
+    "source": "Scout-0",
+    "text": "Sweep of North District subway completed: no casualties reported and nobody trapped, requesting 10 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 38,
+    "source": "Scout-1",
+    "text": "All clear at South District bridge: no one trapped and no medical emergency, just need 11 food packs for crew.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 39,
+    "source": "Scout-2",
+    "text": "Update from East Harbor warehouse: false alarm, everyone is safe and not trapped, send 12 blankets.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 40,
+    "source": "Scout-3",
+    "text": "Inspection at West Valley gym: no evacuation needed and without injuries, requesting 13 meals for volunteers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 41,
+    "source": "Scout-4",
+    "text": "Sweep of Central Hub subway completed: no casualties reported and nobody trapped, requesting 14 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 42,
+    "source": "Scout-5",
+    "text": "All clear at Riverbank Zone bridge: no one trapped and no medical emergency, just need 15 food packs for crew.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 43,
+    "source": "Scout-6",
+    "text": "Update from Hilltop Sector warehouse: false alarm, everyone is safe and not trapped, send 16 blankets.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 44,
+    "source": "Scout-7",
+    "text": "Inspection at North District gym: no evacuation needed and without injuries, requesting 17 meals for volunteers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 45,
+    "source": "Scout-8",
+    "text": "Sweep of South District subway completed: no casualties reported and nobody trapped, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 46,
+    "source": "Scout-9",
+    "text": "All clear at East Harbor bridge: no one trapped and no medical emergency, just need 19 food packs for crew.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 47,
+    "source": "Scout-10",
+    "text": "Update from West Valley warehouse: false alarm, everyone is safe and not trapped, send 20 blankets.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 48,
+    "source": "Scout-11",
+    "text": "Inspection at Central Hub gym: no evacuation needed and without injuries, requesting 21 meals for volunteers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 49,
+    "source": "Scout-12",
+    "text": "Sweep of Riverbank Zone subway completed: no casualties reported and nobody trapped, requesting 22 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 50,
+    "source": "Scout-13",
+    "text": "All clear at Hilltop Sector bridge: no one trapped and no medical emergency, just need 23 food packs for crew.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 51,
+    "source": "Scout-14",
+    "text": "Update from North District warehouse: false alarm, everyone is safe and not trapped, send 24 blankets.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 52,
+    "source": "Scout-15",
+    "text": "Inspection at South District gym: no evacuation needed and without injuries, requesting 25 meals for volunteers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 53,
+    "source": "Scout-16",
+    "text": "Sweep of East Harbor subway completed: no casualties reported and nobody trapped, requesting 26 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 54,
+    "source": "Scout-17",
+    "text": "All clear at West Valley bridge: no one trapped and no medical emergency, just need 27 food packs for crew.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 55,
+    "source": "Scout-18",
+    "text": "Update from Central Hub warehouse: false alarm, everyone is safe and not trapped, send 28 blankets.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 56,
+    "source": "Scout-19",
+    "text": "Inspection at Riverbank Zone gym: no evacuation needed and without injuries, requesting 29 meals for volunteers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 57,
+    "source": "Scout-20",
+    "text": "Sweep of Hilltop Sector subway completed: no casualties reported and nobody trapped, requesting 10 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 58,
+    "source": "Scout-21",
+    "text": "All clear at North District bridge: no one trapped and no medical emergency, just need 11 food packs for crew.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 59,
+    "source": "Scout-22",
+    "text": "Update from South District warehouse: false alarm, everyone is safe and not trapped, send 12 blankets.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 60,
+    "source": "Scout-23",
+    "text": "Inspection at East Harbor gym: no evacuation needed and without injuries, requesting 13 meals for volunteers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 61,
+    "source": "Scout-24",
+    "text": "Sweep of West Valley subway completed: no casualties reported and nobody trapped, requesting 14 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 62,
+    "source": "Scout-25",
+    "text": "All clear at Central Hub bridge: no one trapped and no medical emergency, just need 15 food packs for crew.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 63,
+    "source": "Scout-26",
+    "text": "Update from Riverbank Zone warehouse: false alarm, everyone is safe and not trapped, send 16 blankets.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 64,
+    "source": "Vol-A-0",
+    "text": "Temporary shelter at North District high school needs clean drinking water for 15 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-0"
+  },
+  {
+    "id": 65,
+    "source": "Vol-B-0",
+    "text": "Temporary shelter at North District high school needs clean drinking water for 40 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-0"
+  },
+  {
+    "id": 66,
+    "source": "Vol-A-1",
+    "text": "South District community kitchen urgently requires food rations for 16 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-1"
+  },
+  {
+    "id": 67,
+    "source": "Vol-B-1",
+    "text": "South District community kitchen urgently requires food rations for 41 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-1"
+  },
+  {
+    "id": 68,
+    "source": "Vol-A-2",
+    "text": "East Harbor outpatient tent requests basic medicine and bandages for 17 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-2"
+  },
+  {
+    "id": 69,
+    "source": "Vol-B-2",
+    "text": "East Harbor outpatient tent requests basic medicine and bandages for 42 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-2"
+  },
+  {
+    "id": 70,
+    "source": "Vol-A-3",
+    "text": "Temporary shelter at West Valley high school needs clean drinking water for 18 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-3"
+  },
+  {
+    "id": 71,
+    "source": "Vol-B-3",
+    "text": "Temporary shelter at West Valley high school needs clean drinking water for 43 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-3"
+  },
+  {
+    "id": 72,
+    "source": "Vol-A-4",
+    "text": "Central Hub community kitchen urgently requires food rations for 19 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-4"
+  },
+  {
+    "id": 73,
+    "source": "Vol-B-4",
+    "text": "Central Hub community kitchen urgently requires food rations for 44 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-4"
+  },
+  {
+    "id": 74,
+    "source": "Vol-A-5",
+    "text": "Riverbank Zone outpatient tent requests basic medicine and bandages for 20 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-5"
+  },
+  {
+    "id": 75,
+    "source": "Vol-B-5",
+    "text": "Riverbank Zone outpatient tent requests basic medicine and bandages for 45 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-5"
+  },
+  {
+    "id": 76,
+    "source": "Vol-A-6",
+    "text": "Temporary shelter at Hilltop Sector high school needs clean drinking water for 21 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-6"
+  },
+  {
+    "id": 77,
+    "source": "Vol-B-6",
+    "text": "Temporary shelter at Hilltop Sector high school needs clean drinking water for 46 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-6"
+  },
+  {
+    "id": 78,
+    "source": "Vol-A-7",
+    "text": "North District community kitchen urgently requires food rations for 22 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-7"
+  },
+  {
+    "id": 79,
+    "source": "Vol-B-7",
+    "text": "North District community kitchen urgently requires food rations for 47 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-7"
+  },
+  {
+    "id": 80,
+    "source": "Vol-A-8",
+    "text": "South District outpatient tent requests basic medicine and bandages for 23 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-8"
+  },
+  {
+    "id": 81,
+    "source": "Vol-B-8",
+    "text": "South District outpatient tent requests basic medicine and bandages for 48 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-8"
+  },
+  {
+    "id": 82,
+    "source": "Vol-A-9",
+    "text": "Temporary shelter at East Harbor high school needs clean drinking water for 24 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-9"
+  },
+  {
+    "id": 83,
+    "source": "Vol-B-9",
+    "text": "Temporary shelter at East Harbor high school needs clean drinking water for 49 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-9"
+  },
+  {
+    "id": 84,
+    "source": "Vol-A-10",
+    "text": "West Valley community kitchen urgently requires food rations for 15 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-10"
+  },
+  {
+    "id": 85,
+    "source": "Vol-B-10",
+    "text": "West Valley community kitchen urgently requires food rations for 40 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-10"
+  },
+  {
+    "id": 86,
+    "source": "Vol-A-11",
+    "text": "Central Hub outpatient tent requests basic medicine and bandages for 16 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-11"
+  },
+  {
+    "id": 87,
+    "source": "Vol-B-11",
+    "text": "Central Hub outpatient tent requests basic medicine and bandages for 41 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-11"
+  },
+  {
+    "id": 88,
+    "source": "Vol-A-12",
+    "text": "Temporary shelter at Riverbank Zone high school needs clean drinking water for 17 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-12"
+  },
+  {
+    "id": 89,
+    "source": "Vol-B-12",
+    "text": "Temporary shelter at Riverbank Zone high school needs clean drinking water for 42 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-12"
+  },
+  {
+    "id": 90,
+    "source": "Vol-A-13",
+    "text": "Hilltop Sector community kitchen urgently requires food rations for 18 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-13"
+  },
+  {
+    "id": 91,
+    "source": "Vol-B-13",
+    "text": "Hilltop Sector community kitchen urgently requires food rations for 43 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-13"
+  },
+  {
+    "id": 92,
+    "source": "Vol-A-14",
+    "text": "North District outpatient tent requests basic medicine and bandages for 19 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-14"
+  },
+  {
+    "id": 93,
+    "source": "Vol-B-14",
+    "text": "North District outpatient tent requests basic medicine and bandages for 44 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-14"
+  },
+  {
+    "id": 94,
+    "source": "Vol-A-15",
+    "text": "Temporary shelter at South District high school needs clean drinking water for 20 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-15"
+  },
+  {
+    "id": 95,
+    "source": "Vol-B-15",
+    "text": "Temporary shelter at South District high school needs clean drinking water for 45 people after main line break.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-15"
+  },
+  {
+    "id": 96,
+    "source": "Vol-A-16",
+    "text": "East Harbor community kitchen urgently requires food rations for 21 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-16"
+  },
+  {
+    "id": 97,
+    "source": "Vol-B-16",
+    "text": "East Harbor community kitchen urgently requires food rations for 46 residents tonight.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-16"
+  },
+  {
+    "id": 98,
+    "source": "Vol-A-17",
+    "text": "West Valley outpatient tent requests basic medicine and bandages for 22 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-17"
+  },
+  {
+    "id": 99,
+    "source": "Vol-B-17",
+    "text": "West Valley outpatient tent requests basic medicine and bandages for 47 patients.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "heldout-dup-17"
+  },
+  {
+    "id": 100,
+    "source": "SMS-0",
+    "text": "Running low on clean drinking water, please send help immediately.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 101,
+    "source": "SMS-1",
+    "text": "Shelter needs blankets and tarps urgently.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 102,
+    "source": "SMS-2",
+    "text": "People here are waiting for food rations, situation getting worse.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 103,
+    "source": "SMS-3",
+    "text": "Local clinic in North District needs basic medicine.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 104,
+    "source": "SMS-4",
+    "text": "Running low on clean drinking water, please send help immediately.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 105,
+    "source": "SMS-5",
+    "text": "Shelter needs blankets and tarps urgently.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 106,
+    "source": "SMS-6",
+    "text": "People here are waiting for food rations, situation getting worse.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 107,
+    "source": "SMS-7",
+    "text": "Local clinic in North District needs basic medicine.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 108,
+    "source": "SMS-8",
+    "text": "Running low on clean drinking water, please send help immediately.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 109,
+    "source": "SMS-9",
+    "text": "Shelter needs blankets and tarps urgently.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 110,
+    "source": "SMS-10",
+    "text": "People here are waiting for food rations, situation getting worse.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 111,
+    "source": "SMS-11",
+    "text": "Local clinic in North District needs basic medicine.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 112,
+    "source": "SMS-12",
+    "text": "Running low on clean drinking water, please send help immediately.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 113,
+    "source": "SMS-13",
+    "text": "Shelter needs blankets and tarps urgently.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 114,
+    "source": "SMS-14",
+    "text": "People here are waiting for food rations, situation getting worse.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 115,
+    "source": "SMS-15",
+    "text": "Local clinic in North District needs basic medicine.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 116,
+    "source": "SMS-16",
+    "text": "Running low on clean drinking water, please send help immediately.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 117,
+    "source": "SMS-17",
+    "text": "Shelter needs blankets and tarps urgently.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 118,
+    "source": "SMS-18",
+    "text": "People here are waiting for food rations, situation getting worse.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 119,
+    "source": "SMS-19",
+    "text": "Local clinic in North District needs basic medicine.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 120,
+    "source": "SMS-20",
+    "text": "Running low on clean drinking water, please send help immediately.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 121,
+    "source": "SMS-21",
+    "text": "Shelter needs blankets and tarps urgently.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 122,
+    "source": "SMS-22",
+    "text": "People here are waiting for food rations, situation getting worse.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 123,
+    "source": "SMS-23",
+    "text": "Local clinic in North District needs basic medicine.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 124,
+    "source": "Coord-0",
+    "text": "North District supply depot requests 12 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 125,
+    "source": "Coord-1",
+    "text": "South District staging area needs 13 tarps for 11 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 126,
+    "source": "Coord-2",
+    "text": "East Harbor volunteer hub requesting 14 water bottles for 12 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 127,
+    "source": "Coord-3",
+    "text": "West Valley supply depot requests 15 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 128,
+    "source": "Coord-4",
+    "text": "Central Hub staging area needs 16 tarps for 14 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 129,
+    "source": "Coord-5",
+    "text": "Riverbank Zone volunteer hub requesting 17 water bottles for 15 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 130,
+    "source": "Coord-6",
+    "text": "Hilltop Sector supply depot requests 18 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 131,
+    "source": "Coord-7",
+    "text": "North District staging area needs 19 tarps for 17 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 132,
+    "source": "Coord-8",
+    "text": "South District volunteer hub requesting 20 water bottles for 18 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 133,
+    "source": "Coord-9",
+    "text": "East Harbor supply depot requests 21 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 134,
+    "source": "Coord-10",
+    "text": "West Valley staging area needs 22 tarps for 20 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 135,
+    "source": "Coord-11",
+    "text": "Central Hub volunteer hub requesting 23 water bottles for 21 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 136,
+    "source": "Coord-12",
+    "text": "Riverbank Zone supply depot requests 24 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 137,
+    "source": "Coord-13",
+    "text": "Hilltop Sector staging area needs 25 tarps for 11 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 138,
+    "source": "Coord-14",
+    "text": "North District volunteer hub requesting 26 water bottles for 12 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 139,
+    "source": "Coord-15",
+    "text": "South District supply depot requests 12 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 140,
+    "source": "Coord-16",
+    "text": "East Harbor staging area needs 13 tarps for 14 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 141,
+    "source": "Coord-17",
+    "text": "West Valley volunteer hub requesting 14 water bottles for 15 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 142,
+    "source": "Coord-18",
+    "text": "Central Hub supply depot requests 15 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 143,
+    "source": "Coord-19",
+    "text": "Riverbank Zone staging area needs 16 tarps for 17 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 144,
+    "source": "Coord-20",
+    "text": "Hilltop Sector volunteer hub requesting 17 water bottles for 18 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 145,
+    "source": "Coord-21",
+    "text": "North District supply depot requests 18 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 146,
+    "source": "Coord-22",
+    "text": "South District staging area needs 19 tarps for 20 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 147,
+    "source": "Coord-23",
+    "text": "East Harbor volunteer hub requesting 20 water bottles for 21 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 148,
+    "source": "Coord-24",
+    "text": "West Valley supply depot requests 21 food packs for scheduled morning distribution.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 149,
+    "source": "Coord-25",
+    "text": "Central Hub staging area needs 22 tarps for 11 residents before rain.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 150,
+    "source": "Coord-26",
+    "text": "Riverbank Zone volunteer hub requesting 23 water bottles for 12 workers.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  }
+]

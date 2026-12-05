@@ -1,0 +1,34 @@
+{
+  "dataset": "data/heldout_test_set.json",
+  "calibration_dataset": "data/calibration_set.json",
+  "total_heldout_reports": 150,
+  "systems": {
+    "baseline_naive": {
+      "p0_recall": 1.0,
+      "p0_miss_rate": 0.0,
+      "negation_false_positive_rate": 1.0,
+      "dangerous_over_merge_rate_p0": 0.0,
+      "non_p0_duplicate_reduction_rate": 0.0,
+      "incomplete_report_catch_rate": 0.0,
+      "avg_latency_ms": 0.0108
+    },
+    "baseline_automerge_no_p0_guard": {
+      "p0_recall": 1.0,
+      "p0_miss_rate": 0.0,
+      "negation_false_positive_rate": 0.0,
+      "dangerous_over_merge_rate_p0": 0.4722,
+      "non_p0_duplicate_reduction_rate": 1.0,
+      "incomplete_report_catch_rate": 0.75,
+      "avg_latency_ms": 0.064
+    },
+    "aidroute_pipeline": {
+      "p0_recall": 1.0,
+      "p0_miss_rate": 0.0,
+      "negation_false_positive_rate": 0.0,
+      "dangerous_over_merge_rate_p0": 0.0,
+      "non_p0_duplicate_reduction_rate": 1.0,
+      "incomplete_report_catch_rate": 0.75,
+      "avg_latency_ms": 0.0699
+    }
+  }
+}

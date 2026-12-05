@@ -1,0 +1,1202 @@
+[
+  {
+    "id": 1,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in North District, 10 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-0",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 2,
+    "source": "Cal-Source-1",
+    "text": "Flash flood in South District, 11 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-1",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 3,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in East Harbor, 12 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-2",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 4,
+    "source": "Cal-Source-3",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 5,
+    "source": "Cal-Source-0",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 6,
+    "source": "Cal-Source-1",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-0-North District"
+  },
+  {
+    "id": 7,
+    "source": "Cal-Source-2",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-0-South District"
+  },
+  {
+    "id": 8,
+    "source": "Cal-Source-3",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 9,
+    "source": "Cal-Source-0",
+    "text": "West Valley relief post requests 28 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 10,
+    "source": "Cal-Source-1",
+    "text": "Central Hub relief post requests 29 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 11,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in North District, 20 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-10",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 12,
+    "source": "Cal-Source-3",
+    "text": "Flash flood in South District, 21 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-11",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 13,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in East Harbor, 22 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-12",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 14,
+    "source": "Cal-Source-1",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 15,
+    "source": "Cal-Source-2",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 16,
+    "source": "Cal-Source-3",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-1-North District"
+  },
+  {
+    "id": 17,
+    "source": "Cal-Source-0",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-1-South District"
+  },
+  {
+    "id": 18,
+    "source": "Cal-Source-1",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 19,
+    "source": "Cal-Source-2",
+    "text": "West Valley relief post requests 23 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 20,
+    "source": "Cal-Source-3",
+    "text": "Central Hub relief post requests 24 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 21,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in North District, 10 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-20",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 22,
+    "source": "Cal-Source-1",
+    "text": "Flash flood in South District, 11 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-21",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 23,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in East Harbor, 12 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-22",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 24,
+    "source": "Cal-Source-3",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 25,
+    "source": "Cal-Source-0",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 26,
+    "source": "Cal-Source-1",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-2-North District"
+  },
+  {
+    "id": 27,
+    "source": "Cal-Source-2",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-2-South District"
+  },
+  {
+    "id": 28,
+    "source": "Cal-Source-3",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 29,
+    "source": "Cal-Source-0",
+    "text": "West Valley relief post requests 33 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 30,
+    "source": "Cal-Source-1",
+    "text": "Central Hub relief post requests 34 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 31,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in North District, 20 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-30",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 32,
+    "source": "Cal-Source-3",
+    "text": "Flash flood in South District, 21 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-31",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 33,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in East Harbor, 22 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-32",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 34,
+    "source": "Cal-Source-1",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 35,
+    "source": "Cal-Source-2",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 36,
+    "source": "Cal-Source-3",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-3-North District"
+  },
+  {
+    "id": 37,
+    "source": "Cal-Source-0",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-3-South District"
+  },
+  {
+    "id": 38,
+    "source": "Cal-Source-1",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 39,
+    "source": "Cal-Source-2",
+    "text": "West Valley relief post requests 28 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 40,
+    "source": "Cal-Source-3",
+    "text": "Central Hub relief post requests 29 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 41,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in North District, 10 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-40",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 42,
+    "source": "Cal-Source-1",
+    "text": "Flash flood in South District, 11 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-41",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 43,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in East Harbor, 12 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-42",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 44,
+    "source": "Cal-Source-3",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 45,
+    "source": "Cal-Source-0",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 46,
+    "source": "Cal-Source-1",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-4-North District"
+  },
+  {
+    "id": 47,
+    "source": "Cal-Source-2",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-4-South District"
+  },
+  {
+    "id": 48,
+    "source": "Cal-Source-3",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 49,
+    "source": "Cal-Source-0",
+    "text": "West Valley relief post requests 23 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 50,
+    "source": "Cal-Source-1",
+    "text": "Central Hub relief post requests 24 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 51,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in North District, 20 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-50",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 52,
+    "source": "Cal-Source-3",
+    "text": "Flash flood in South District, 21 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-51",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 53,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in East Harbor, 22 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-52",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 54,
+    "source": "Cal-Source-1",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 55,
+    "source": "Cal-Source-2",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 56,
+    "source": "Cal-Source-3",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-5-North District"
+  },
+  {
+    "id": 57,
+    "source": "Cal-Source-0",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-5-South District"
+  },
+  {
+    "id": 58,
+    "source": "Cal-Source-1",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 59,
+    "source": "Cal-Source-2",
+    "text": "West Valley relief post requests 33 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 60,
+    "source": "Cal-Source-3",
+    "text": "Central Hub relief post requests 34 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 61,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in North District, 10 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-60",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 62,
+    "source": "Cal-Source-1",
+    "text": "Flash flood in South District, 11 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-61",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 63,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in East Harbor, 12 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-62",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 64,
+    "source": "Cal-Source-3",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 65,
+    "source": "Cal-Source-0",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 66,
+    "source": "Cal-Source-1",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-6-North District"
+  },
+  {
+    "id": 67,
+    "source": "Cal-Source-2",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-6-South District"
+  },
+  {
+    "id": 68,
+    "source": "Cal-Source-3",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 69,
+    "source": "Cal-Source-0",
+    "text": "West Valley relief post requests 28 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 70,
+    "source": "Cal-Source-1",
+    "text": "Central Hub relief post requests 29 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 71,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in North District, 20 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-70",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 72,
+    "source": "Cal-Source-3",
+    "text": "Flash flood in South District, 21 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-71",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 73,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in East Harbor, 22 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-72",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 74,
+    "source": "Cal-Source-1",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 75,
+    "source": "Cal-Source-2",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 76,
+    "source": "Cal-Source-3",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-7-North District"
+  },
+  {
+    "id": 77,
+    "source": "Cal-Source-0",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-7-South District"
+  },
+  {
+    "id": 78,
+    "source": "Cal-Source-1",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 79,
+    "source": "Cal-Source-2",
+    "text": "West Valley relief post requests 23 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 80,
+    "source": "Cal-Source-3",
+    "text": "Central Hub relief post requests 24 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 81,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in North District, 10 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-80",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 82,
+    "source": "Cal-Source-1",
+    "text": "Flash flood in South District, 11 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-81",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 83,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in East Harbor, 12 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-82",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 84,
+    "source": "Cal-Source-3",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 85,
+    "source": "Cal-Source-0",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 86,
+    "source": "Cal-Source-1",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-8-North District"
+  },
+  {
+    "id": 87,
+    "source": "Cal-Source-2",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-8-South District"
+  },
+  {
+    "id": 88,
+    "source": "Cal-Source-3",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 89,
+    "source": "Cal-Source-0",
+    "text": "West Valley relief post requests 33 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 90,
+    "source": "Cal-Source-1",
+    "text": "Central Hub relief post requests 34 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 91,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in North District, 20 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-90",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 92,
+    "source": "Cal-Source-3",
+    "text": "Flash flood in South District, 21 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-91",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 93,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in East Harbor, 22 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-92",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 94,
+    "source": "Cal-Source-1",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 95,
+    "source": "Cal-Source-2",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 96,
+    "source": "Cal-Source-3",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-9-North District"
+  },
+  {
+    "id": 97,
+    "source": "Cal-Source-0",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-9-South District"
+  },
+  {
+    "id": 98,
+    "source": "Cal-Source-1",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 99,
+    "source": "Cal-Source-2",
+    "text": "West Valley relief post requests 28 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 100,
+    "source": "Cal-Source-3",
+    "text": "Central Hub relief post requests 29 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 101,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in North District, 10 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-100",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 102,
+    "source": "Cal-Source-1",
+    "text": "Flash flood in South District, 11 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-101",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 103,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in East Harbor, 12 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-102",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 104,
+    "source": "Cal-Source-3",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 105,
+    "source": "Cal-Source-0",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 106,
+    "source": "Cal-Source-1",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-10-North District"
+  },
+  {
+    "id": 107,
+    "source": "Cal-Source-2",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-10-South District"
+  },
+  {
+    "id": 108,
+    "source": "Cal-Source-3",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 109,
+    "source": "Cal-Source-0",
+    "text": "West Valley relief post requests 23 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 110,
+    "source": "Cal-Source-1",
+    "text": "Central Hub relief post requests 24 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 111,
+    "source": "Cal-Source-2",
+    "text": "Flash flood in North District, 20 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-110",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 112,
+    "source": "Cal-Source-3",
+    "text": "Flash flood in South District, 21 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-111",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 113,
+    "source": "Cal-Source-0",
+    "text": "Flash flood in East Harbor, 22 elderly residents trapped and needing rescue.",
+    "expected_urgency": "P0_CRITICAL",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": "cal-p0-112",
+    "duplicate_group_id": null
+  },
+  {
+    "id": 114,
+    "source": "Cal-Source-1",
+    "text": "West Valley checkpoint: no one trapped, everyone is safe, requesting 18 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 115,
+    "source": "Cal-Source-2",
+    "text": "Central Hub checkpoint: no one trapped, everyone is safe, requesting 19 water bottles.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": true,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 116,
+    "source": "Cal-Source-3",
+    "text": "North District community shelter needs drinking water for 15 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-11-North District"
+  },
+  {
+    "id": 117,
+    "source": "Cal-Source-0",
+    "text": "South District community shelter needs drinking water for 35 people after pipe burst.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": "cal-dup-11-South District"
+  },
+  {
+    "id": 118,
+    "source": "Cal-Source-1",
+    "text": "Need supplies urgently, running low.",
+    "expected_urgency": "P1_HIGH",
+    "is_negation_case": false,
+    "is_incomplete": true,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 119,
+    "source": "Cal-Source-2",
+    "text": "West Valley relief post requests 33 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  },
+  {
+    "id": 120,
+    "source": "Cal-Source-3",
+    "text": "Central Hub relief post requests 34 food packs for tomorrow.",
+    "expected_urgency": "P2_STANDARD",
+    "is_negation_case": false,
+    "is_incomplete": false,
+    "p0_group_id": null,
+    "duplicate_group_id": null
+  }
+]
