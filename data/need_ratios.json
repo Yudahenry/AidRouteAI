@@ -1,0 +1,14 @@
+{
+  "_note": "Configurable DEMO ASSUMPTIONS, created by the AidRoute team. Not humanitarian standards; tune per operation.",
+  "default_people_when_unknown": 5,
+  "items": {
+    "rescue_boats":     {"need": "rescue",  "per_person": 0.125, "min_qty": 1},
+    "rescue_teams":     {"need": "rescue",  "per_person": 0.067, "min_qty": 1},
+    "medical_kits":     {"need": "medical", "per_person": 0.2,   "min_qty": 1},
+    "water_kits":       {"need": "water",   "per_person": 0.5,   "min_qty": 1},
+    "food_packs":       {"need": "food",    "per_person": 1.0,   "min_qty": 1},
+    "shelter_kits":     {"need": "shelter", "per_person": 0.2,   "min_qty": 1},
+    "power_generators": {"need": "power",   "per_person": 0.02,  "min_qty": 1}
+  },
+  "need_order": ["rescue", "medical", "water", "food", "shelter", "power"]
+}

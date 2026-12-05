@@ -1,0 +1,5 @@
+plan: 20 water_kits from Harbor Warehouse
+requests: 20 (10 shared key, 10 distinct keys)
+outcomes: {'PLAN_ALREADY_DECIDED': 10, 'applied': 1, 'replayed': 9}
+stock before: 120, after: 100, expected after: 100
+PASS: stock decreased exactly once

@@ -13,7 +13,7 @@ from . import db
 from .config import Settings, get_settings
 from .errors import AppError
 from .logging import hash_session, request_id_var, setup_logging
-from .routes import admin, clusters, health, reports, state
+from .routes import admin, clusters, dispatch, health, reports, state
 
 log = logging.getLogger("aidroute.http")
 
@@ -96,5 +96,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(admin.router)
     app.include_router(reports.router)
     app.include_router(clusters.router)
+    app.include_router(dispatch.router)
     return app
 

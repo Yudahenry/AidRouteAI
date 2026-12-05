@@ -188,6 +188,8 @@ def accept_merge(conn, sid: uuid.UUID, cid) -> uuid.UUID:
         (target, f"human accepted merge: {src['suggested_merge_reason']}", sid, cid),
     )
     conn.execute("UPDATE incident_clusters SET merged_into_id = %s WHERE id = %s", (target, cid))
+    conn.execute("DELETE FROM dispatch_plans WHERE session_id = %s AND cluster_id = %s AND status = 'DRAFT'",
+                 (sid, cid))  # the absorbed cluster's draft is superseded by the target's re-plan
     conn.execute(  # the target must not keep suggesting a merge with the cluster it just absorbed
         "UPDATE incident_clusters SET suggested_merge_cluster_id = NULL, suggested_merge_reason = NULL"
         " WHERE id = %s AND suggested_merge_cluster_id = %s",

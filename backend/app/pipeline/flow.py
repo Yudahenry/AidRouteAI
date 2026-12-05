@@ -7,7 +7,9 @@ import uuid
 
 from .. import db
 from ..session import outage
+from ..seed import ensure_posts_seeded
 from . import store
+from .planner import plan_cluster
 from .verify import run_verify
 
 
@@ -21,13 +23,14 @@ def verify_cluster(sid: uuid.UUID, cid, texts: list[str], report_id=None) -> Non
 def submit_report(sid: uuid.UUID, text: str, source: str) -> dict:
     with db.tx() as conn:
         store.lock_session(conn, sid)
+        ensure_posts_seeded(conn, sid)  # a session may submit before it ever reads /v1/state
         rid, cid = store.ingest_report(conn, sid, text, source)
         texts = store.cluster_texts(conn, sid, cid)
     verify_cluster(sid, cid, texts, rid)
+    plan = plan_cluster(sid, cid)
     with db.tx() as conn:
-        # plan drafting (F4) is wired here in M4
         return {"report": store.fetch_report(conn, sid, rid), "cluster": store.fetch_cluster(conn, sid, cid),
-                "plan": None}
+                "plan": plan}
 
 
 def unmerge(sid: uuid.UUID, rid) -> dict:
@@ -36,6 +39,8 @@ def unmerge(sid: uuid.UUID, rid) -> dict:
         old_cid, new_cid = store.unmerge_report(conn, sid, rid)
         texts = store.cluster_texts(conn, sid, new_cid)
     verify_cluster(sid, new_cid, texts, rid)
+    plan_cluster(sid, old_cid)
+    plan_cluster(sid, new_cid)
     with db.tx() as conn:
         return {"old_cluster": store.fetch_cluster(conn, sid, old_cid),
                 "new_cluster": store.fetch_cluster(conn, sid, new_cid)}
@@ -47,5 +52,6 @@ def accept_merge(sid: uuid.UUID, cid) -> dict:
         target = store.accept_merge(conn, sid, cid)
         texts = store.cluster_texts(conn, sid, target)
     verify_cluster(sid, target, texts)
+    plan_cluster(sid, target)
     with db.tx() as conn:
         return {"cluster": store.fetch_cluster(conn, sid, target)}
