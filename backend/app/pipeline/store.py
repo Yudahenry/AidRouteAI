@@ -190,6 +190,13 @@ def accept_merge(conn, sid: uuid.UUID, cid) -> uuid.UUID:
     conn.execute("UPDATE incident_clusters SET merged_into_id = %s WHERE id = %s", (target, cid))
     conn.execute("DELETE FROM dispatch_plans WHERE session_id = %s AND cluster_id = %s AND status = 'DRAFT'",
                  (sid, cid))  # the absorbed cluster's draft is superseded by the target's re-plan
+    # decided plans follow their reports: an approved dispatch already moved stock and must stay visible
+    conn.execute("UPDATE dispatch_plans SET cluster_id = %s WHERE session_id = %s AND cluster_id = %s",
+                 (target, sid, cid))
+    conn.execute(  # help is already on its way to the merged incident: drop the target's competing draft
+        "DELETE FROM dispatch_plans d WHERE d.session_id = %s AND d.cluster_id = %s AND d.status = 'DRAFT'"
+        " AND EXISTS (SELECT 1 FROM dispatch_plans a WHERE a.cluster_id = d.cluster_id AND a.status = 'APPROVED')",
+        (sid, target))
     conn.execute(  # the target must not keep suggesting a merge with the cluster it just absorbed
         "UPDATE incident_clusters SET suggested_merge_cluster_id = NULL, suggested_merge_reason = NULL"
         " WHERE id = %s AND suggested_merge_cluster_id = %s",

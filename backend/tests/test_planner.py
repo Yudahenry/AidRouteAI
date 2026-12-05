@@ -199,3 +199,21 @@ def test_concurrent_approves_cut_stock_exactly_once(client, session_headers):
         codes = list(pool.map(lambda k: approve(client, h, plan["id"], k).status_code, keys))
     assert _stock(client, h, plan["post_id"]) == before - plan["quantity"]
     assert codes.count(200) >= 1 and set(codes) <= {200, 409}
+
+
+def test_approval_survives_merge_and_blocks_a_second_draft(client, session_headers):
+    """An approved dispatch moves with its reports into the merged incident; nothing re-drafts on top of it."""
+    h = session_headers
+    a = submit(client, h, "Riverside: family of 5 trapped on roof, need boat rescue.", "hotline-1")
+    b = submit(client, h, "Riverside: 8 to 15 people trapped on a rooftop, send rescue boat.", "radio-2")
+    assert b["cluster"]["suggested_merge_cluster_id"] == a["cluster"]["id"]
+    before = _stock(client, h, b["plan"]["post_id"])
+    assert approve(client, h, b["plan"]["id"], "k-merge").status_code == 200
+
+    r = client.post(f"/v1/clusters/{b['cluster']['id']}/accept-merge", headers=h)
+    assert r.status_code == 200, r.text
+
+    plans = [p for p in client.get("/v1/state", headers=h).json()["plans"] if p["cluster_id"] == a["cluster"]["id"]]
+    assert [(p["id"], p["status"]) for p in plans if p["status"] == "APPROVED"] == [(b["plan"]["id"], "APPROVED")]
+    assert not [p for p in plans if p["status"] == "DRAFT"], "a second draft would send the boats twice"
+    assert _stock(client, h, b["plan"]["post_id"]) == before - b["plan"]["quantity"]
