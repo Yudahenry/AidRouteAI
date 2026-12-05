@@ -1,0 +1,47 @@
+{
+  "data": "synthetic, team-labeled",
+  "dataset": "data/heldout_test_set.json",
+  "dataset_size": 60,
+  "pipeline": "F1 gate + F2 dedup + evidence status, deterministic, LLM off",
+  "dedup_threshold": 0.35,
+  "git_commit": "6fbd0b15334509123a889dfd409b7d6f6f61cb4f",
+  "timestamp": "2026-12-05T17:59:17.933512+00:00",
+  "metrics": {
+    "p0_recall": 1.0,
+    "p0_miss_rate": 0.0,
+    "p0_missed_ids": [],
+    "negation_false_positive_rate": 0.0,
+    "negation_false_positive_ids": [],
+    "dangerous_p0_over_merge_rate": 0.0,
+    "non_p0_duplicate_reduction_rate": 0.3333,
+    "non_p0_false_merge_rate": 0.0,
+    "non_p0_false_merge_ids": [],
+    "incomplete_report_catch_rate": 1.0,
+    "complete_reports_flagged_incomplete_ids": [],
+    "priority_accuracy": 0.95,
+    "priority_confusion_expected_vs_predicted": {
+      "P0_CRITICAL": {
+        "P0_CRITICAL": 23,
+        "P1_HIGH": 0,
+        "P2_STANDARD": 0
+      },
+      "P1_HIGH": {
+        "P0_CRITICAL": 0,
+        "P1_HIGH": 20,
+        "P2_STANDARD": 3
+      },
+      "P2_STANDARD": {
+        "P0_CRITICAL": 0,
+        "P1_HIGH": 0,
+        "P2_STANDARD": 14
+      }
+    },
+    "counts": {
+      "reports": 60,
+      "expected_p0": 23,
+      "negation_traps": 11,
+      "non_p0_duplicate_groups": 8,
+      "incomplete": 6
+    }
+  }
+}
