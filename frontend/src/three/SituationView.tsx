@@ -1,4 +1,4 @@
-import { Component, type ReactNode, useCallback, useMemo, useRef, useState } from "react";
+import { Component, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Actions } from "../components/Incident";
 import type { State } from "../types";
 import type { Rig } from "./CameraRig";
@@ -32,10 +32,12 @@ export type SituationViewProps = {
   state: State;
   /** The 2D board's actions object: same approve path, same merge calls, same selection. */
   actions: Actions;
+  /** false while the 2D board is showing: the map stays mounted but renders nothing. */
+  active: boolean;
 };
 
 /** A second lens on /v1/state. Everything drawn comes from toSituationModel, never from its own fetch. */
-export default function SituationView({ state, actions }: SituationViewProps) {
+export default function SituationView({ state, actions, active }: SituationViewProps) {
   const model = useMemo(() => toSituationModel(state), [state]);
   const [webgl] = useState(hasWebGL);
   const [flood, setFlood] = useState(DEFAULT_FLOOD_M);
@@ -43,6 +45,7 @@ export default function SituationView({ state, actions }: SituationViewProps) {
   const rig = useRef<Rig | null>(null);
   const reduced = useReducedMotion();
   const onTourStop = useCallback((label: string | null) => setTourLabel(label), []);
+  useEffect(() => { if (!active) rig.current?.stop(); }, [active]);
   const flat = <SvgFallback model={model} selectedId={actions.selectedId} onSelect={actions.select} />;
 
   return (
@@ -50,7 +53,8 @@ export default function SituationView({ state, actions }: SituationViewProps) {
       {webgl ? (
         <CanvasBoundary fallback={flat}>
           <div className="map-canvas" role="img" aria-label={`Situation map. ${model.ariaLabel}`}>
-            <Scene model={model} actions={actions} floodLevel={flood} rig={rig} reduced={reduced} onTourStop={onTourStop} />
+            <Scene model={model} actions={actions} floodLevel={flood} rig={rig} reduced={reduced} onTourStop={onTourStop}
+                   active={active} />
           </div>
         </CanvasBoundary>
       ) : flat}

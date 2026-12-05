@@ -62,6 +62,10 @@ export function App() {
   const [text, setText] = useState("");
   const [source, setSource] = useState("");
   const [view, setView] = useState<View>("board");
+  // once opened, the map stays mounted (hidden, render loop paused): unmounting drei's Html overlays
+  // under React 19 throws removeChild errors, and keeping it also keeps the camera where you left it
+  const [mapOpened, setMapOpened] = useState(false);
+  if (view === "map" && !mapOpened) setMapOpened(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const seen = useRef<Set<string> | null>(null);
 
@@ -191,12 +195,15 @@ export function App() {
                 onMouseEnter={loadSituationView} onFocus={loadSituationView}>3D map</button>
       </nav>
 
-      {view === "map" ? (
-        <Suspense fallback={<p className="map-loading">Loading the 3D map…</p>}>
-          {state ? <SituationView state={state} actions={actions} />
-                 : <p className="map-loading">{loadError ?? "Loading the board…"}</p>}
-        </Suspense>
-      ) : (
+      {mapOpened && (
+        <div hidden={view !== "map"}>
+          <Suspense fallback={<p className="map-loading">Loading the 3D map…</p>}>
+            {state ? <SituationView state={state} actions={actions} active={view === "map"} />
+                   : <p className="map-loading">{loadError ?? "Loading the board…"}</p>}
+          </Suspense>
+        </div>
+      )}
+      {view === "board" && (
       <main className="board">
         <aside className="col col--left">
           <section aria-labelledby="new-report">

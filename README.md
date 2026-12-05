@@ -205,6 +205,35 @@ Path to production scale. This is described, not built:
 3. Move the rate limiter and outage flag from process memory to Redis or a Postgres table. Both are marked `shortcut:` in code because they are per-instance today.
 4. Use a real gazetteer (OSM / administrative boundaries) and per-language negation lists.
 
+## 3D situation map
+
+![The 3D situation map with the demo scenario loaded: P0 pillars at Riverside joined by a dashed merge seam with Merge and Keep separate buttons, dashed draft dispatch arcs from relief posts, and the side panel listing incidents and the illustrative flood level.](docs/img/situation-map.jpg)
+
+The console has a second view: **2D board | 3D map**. The map is another way to look at `GET /v1/state`. It never fetches its own data. A pure function, `toSituationModel` (`frontend/src/three/model.ts`, tested with vitest), turns the same state the board renders into what the map draws. So the two views cannot disagree: ranges pass through untouched, nothing is summed, and an incident without a location is listed under **Unplaced: n** instead of being dropped. Selection is shared, so switching views keeps the same incident in focus.
+
+**How to read it**
+- **Pillars** are incidents, colored by priority (P0 #C8102E, P1 #B7791F, P2 #5B7083). The solid core is the fewest people reported. The faint shell is the most. Height uses a square-root scale clamped to 8–120, so a camp of 300 does not hide a family of 5.
+- **Caps** show verification: solid green means corroborated by 2+ sources, an outline means a single source, a dashed outline means an unverified draft, and a "?" means a field check is needed.
+- **The dashed red seam** joins two possible duplicates of a critical incident. They stay two pillars until a person picks **Merge** or **Keep separate**. This is the same decision, with the same reason text and the same API call, as the seam on the 2D board.
+- **Arcs** go from a relief post to an incident. Dashed blue is a draft ("AI draft · 45 water kits" or "Rule draft · …"). Solid green is approved.
+- **Grey boxes** are relief posts with their stock (up to 3 items, then "+n more").
+- **Terrain, river, sea and the flood plane are illustrative.** Heights blend the synthetic gazetteer elevations, so every location sits exactly on its listed elevation. The **Illustrative flood level** slider (0–12 m) is not a forecast.
+
+**Controls.** Drag to pan, scroll or pinch to zoom, right-drag or two-finger drag to tilt (25°–70°). **Focus P0** moves to the selected P0 in 900 ms. **Play tour** visits the merge seam, a P0, a dispatch and the overview, 4 s each. Any pointer, wheel or key input stops it. Approve, Reject, Merge and Keep separate work from the map. Approve goes through the same `approvePlan()` as the board, with the same Idempotency-Key rules: a double tap sends one request.
+
+**Accessibility and devices**
+- The canvas has `role="img"` and a one-sentence summary, for example "3 P0 incidents, 2 P1, 1 P2, 1 merge suggestion, …". Every incident is also a focusable button in the side panel.
+- With `prefers-reduced-motion` there is no P0 pulse, no pillar growth and no route marker, and camera moves are instant.
+- Without WebGL, the map falls back to a flat SVG drawing of the same model with the message "3D view isn't available on this device. Showing the 2D map." `?webgl=0` forces the fallback for testing.
+- On narrow screens the dashed seam stays on the map, and the merge decision and stock move to the panel below it.
+
+**Performance**
+- three.js loads only when the map is first opened (it starts downloading on hover or focus of the toggle). The 2D board's entry chunk is 239 kB (75 kB gzipped) and contains no three.js. The map chunk is 1,005 kB (273 kB gzipped).
+- The canvas renders on demand (`frameloop="demand"`, `dpr` 1–1.75, no shadows). Pillars are instanced, so all of them take 2 draw calls.
+- While a P0 is on the map, its pulse keeps the map rendering every frame.
+- When you switch back to the board, the map stays mounted with its render loop paused. That keeps the camera where you left it.
+- `?debug=1` shows a frame-rate meter.
+
 ## Known limitations
 
 - The rule-based gate is English-only and keyword-driven. Reports with no critical keyword, such as "my father cannot walk", are missed. In the calibration set this is C31. Such reports are still flagged incomplete or routed to a field check.
@@ -214,6 +243,8 @@ Path to production scale. This is described, not built:
 - No user accounts. Isolation is per browser tab, which is enough for a judged demo and not for production.
 - The rate limiter and the outage flag live in process memory, so they apply per API instance.
 - On Render's free tier, the first request after idle can take 30–60 s.
+- The 3D map's terrain, river and flood level are illustrative, not survey or forecast data. Pillar positions come from the fictional gazetteer.
+- The map's drawn labels (overlays on the canvas) are hidden from screen readers. The same information is in the side panel.
 
 ## Credits
 
@@ -225,6 +256,8 @@ Path to production scale. This is described, not built:
 - [pytest](https://pytest.org/) (MIT): tests.
 - [PostgreSQL](https://www.postgresql.org/) (PostgreSQL License) and the `postgres:16-alpine` Docker image: database.
 - [React and React DOM](https://react.dev/) (MIT), [Vite](https://vite.dev/) and @vitejs/plugin-react (MIT), [TypeScript](https://www.typescriptlang.org/) (Apache-2.0): console.
+- [three.js](https://threejs.org/) 0.187 (MIT), [react-three-fiber](https://github.com/pmndrs/react-three-fiber) 9.8 (MIT) and [drei](https://github.com/pmndrs/drei) 10.7 (MIT) by Poimandres: 3D situation map.
+- [Vitest](https://vitest.dev/) (MIT): console tests.
 - [Public Sans](https://public-sans.digital.gov/) by the U.S. Web Design System (SIL Open Font License 1.1), via [@fontsource/public-sans](https://fontsource.org/fonts/public-sans) (MIT): typeface.
 
 **APIs and models**

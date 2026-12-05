@@ -23,6 +23,7 @@ export type SceneProps = {
   rig: RefObject<Rig | null>;
   reduced: boolean;
   onTourStop: (label: string | null) => void;
+  active: boolean;
 };
 
 /** Anchors change only when a new location appears, so a 5 s poll never rebuilds the terrain. */
@@ -35,14 +36,14 @@ function useAnchors(model: SituationModel): Anchor[] {
   return useMemo(() => [...locations.values()].map(({ x, z, elevation }) => ({ x, z, elevation })), [key]);
 }
 
-export function Scene({ model, actions, floodLevel, rig, reduced, onTourStop }: SceneProps) {
+export function Scene({ model, actions, floodLevel, rig, reduced, onTourStop, active }: SceneProps) {
   const controls = useRef<Controls>(null);
   const anchors = useAnchors(model);
   const heightAt = useCallback((x: number, z: number) => Math.max(terrainHeight(x, z, anchors), 0), [anchors]);
   const baseOf = useCallback((o: { position: { x: number; z: number } }) => heightAt(o.position.x, o.position.z), [heightAt]);
 
   return (
-    <Canvas frameloop="demand" dpr={[1, 1.75]} camera={{ position: [240, 480, 640], fov: 40, near: 5, far: 4000 }}
+    <Canvas frameloop={active ? "demand" : "never"} dpr={[1, 1.75]} camera={{ position: [240, 480, 640], fov: 40, near: 5, far: 4000 }}
             gl={{ antialias: true }}>
       <color attach="background" args={["#e9eef2"]} />
       <hemisphereLight args={["#ffffff", "#9aa6b7", 1.4]} />
