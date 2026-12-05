@@ -1,0 +1,9 @@
+{
+  "_note": "Synthetic demo data, created and labeled by the AidRoute team. Not real stock levels.",
+  "posts": [
+    {"name": "North Post", "location_key": "north_district", "stock": {"water_kits": 200, "food_packs": 150, "medical_kits": 40, "shelter_kits": 60}},
+    {"name": "Riverside Depot", "location_key": "riverside", "stock": {"water_kits": 30, "food_packs": 80, "medical_kits": 25, "rescue_boats": 4}},
+    {"name": "Harbor Warehouse", "location_key": "harbor", "stock": {"water_kits": 120, "food_packs": 300, "shelter_kits": 90, "power_generators": 6}},
+    {"name": "Central Clinic Store", "location_key": "central", "stock": {"medical_kits": 80, "water_kits": 50, "rescue_teams": 3}}
+  ]
+}

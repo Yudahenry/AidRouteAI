@@ -1,29 +1,32 @@
 from functools import lru_cache
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
-    """Application configuration loaded from environment variables."""
+    model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore")
 
+    database_url: str
     groq_api_key: str = ""
-    groq_model: str = "qwen/qwen3.8-27b"
-    groq_fallback_model: str = "llama-3.3-70b-versatile"
-    groq_base_url: str = "https://api.groq.com/openai/v1"
-    groq_timeout_seconds: float = 20.0
+    groq_model: str = ""
+    groq_fallback_model: str = ""
+    allowed_origins: str = "http://localhost:5173"
+    dedup_threshold: float = 0.45
+    log_level: str = "INFO"
+    rate_limit_per_min: int = 30
+    data_dir: Path = REPO_ROOT / "data"
+    migrations_dir: Path = REPO_ROOT / "database" / "migrations"
 
-    database_url: str = "postgresql://postgres:postgres@localhost:5432/aidroute"
+    @property
+    def origins(self) -> list[str]:
+        return [o.strip() for o in self.allowed_origins.split(",") if o.strip()]
 
-    rate_limit_requests: int = 30
-    rate_limit_window_seconds: int = 60
-
-    dedup_similarity_threshold: float = 0.35
-    p0_suggestion_similarity_threshold: float = 0.25
-
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore",
-    )
+    @property
+    def llm_configured(self) -> bool:
+        return bool(self.groq_api_key and self.groq_model)
 
 
 @lru_cache
