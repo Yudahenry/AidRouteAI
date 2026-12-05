@@ -1,0 +1,25 @@
+# Render Blueprint for the AidRoute API (backend/). Database: Neon Postgres (set DATABASE_URL).
+# Frontend (frontend/) deploys separately on Vercel.
+services:
+  - type: web
+    name: aidroute-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL          # Neon DIRECT (non-pooler) URL, with ?sslmode=require
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_FALLBACK_MODEL
+        value: llama-3.3-70b-versatile
+      - key: ALLOWED_ORIGINS       # the Vercel URL of the frontend, comma-separated if several
+        sync: false
+      - key: DEDUP_THRESHOLD
+        value: "0.35"
+      - key: LOG_LEVEL
+        value: INFO
