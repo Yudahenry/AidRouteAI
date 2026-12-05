@@ -1,0 +1,13 @@
+{
+  "_note": "Synthetic gazetteer of fictional places, created and labeled by the AidRoute team.",
+  "locations": {
+    "north_district":  ["north district", "northern district", "north dist"],
+    "riverside":       ["riverside", "river side", "riverbank", "river bank"],
+    "harbor":          ["harbor", "harbour", "port area", "dockyard", "docks"],
+    "central":         ["city center", "city centre", "downtown", "central square"],
+    "east_valley":     ["east valley", "eastern valley"],
+    "hill_town":       ["hill town", "hilltown", "upper ridge"],
+    "coastal_village": ["coastal village", "fishing village", "seaside village"],
+    "old_market":      ["old market", "pasar lama", "market quarter"]
+  }
+}
