@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api } from "./api";
 import { IncidentCard, MergePair, type Actions } from "./components/Incident";
 import { item, place } from "./format";
@@ -6,6 +6,12 @@ import { sessionId } from "./session";
 import type { Cluster, Health, Plan, State } from "./types";
 
 const POLL_MS = 5000;
+
+// three.js only loads when someone opens the map; hovering or focusing the tab starts the download early
+const loadSituationView = () => import("./three/SituationView");
+const SituationView = lazy(loadSituationView);
+
+type View = "board" | "map";
 
 type Toast = { kind: "ok" | "error"; text: string } | null;
 
@@ -54,6 +60,8 @@ export function App() {
   const [toast, setToast] = useState<Toast>(null);
   const [text, setText] = useState("");
   const [source, setSource] = useState("");
+  const [view, setView] = useState<View>("board");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const approveKeys = useRef(new Map<string, string>()); // one Idempotency-Key per approve intent
   const seen = useRef<Set<string> | null>(null);
 
@@ -107,6 +115,8 @@ export function App() {
 
   const actions: Actions = useMemo(() => ({
     busy,
+    selectedId,
+    select: setSelectedId,
     approve: (plan) => {
       const keys = approveKeys.current;
       const key = keys.get(plan.id) ?? crypto.randomUUID();
@@ -135,7 +145,11 @@ export function App() {
     unmerge: (id) => run(id, () => api.unmerge(id), () => "Moved to its own incident. Counts recomputed."),
     acceptMerge: (id) => run(id, () => api.acceptMerge(id), () => "Merged. People range and plan recomputed."),
     dismissMerge: (id) => run(id, () => api.dismissMerge(id), () => "Kept as separate incidents."),
-  }), [busy, refresh, run]);
+  }), [busy, refresh, run, selectedId]);
+
+  useEffect(() => {
+    if (view === "board" && selectedId) document.getElementById(`cluster-${selectedId}`)?.scrollIntoView({ block: "center" });
+  }, [view, selectedId]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -178,6 +192,18 @@ export function App() {
         </div>
       </header>
 
+      <nav className="view-toggle" aria-label="View">
+        <button aria-pressed={view === "board"} onClick={() => setView("board")}>2D board</button>
+        <button aria-pressed={view === "map"} onClick={() => setView("map")}
+                onMouseEnter={loadSituationView} onFocus={loadSituationView}>3D map</button>
+      </nav>
+
+      {view === "map" ? (
+        <Suspense fallback={<p className="map-loading">Loading the 3D map…</p>}>
+          {state ? <SituationView state={state} selectedId={selectedId} onSelect={setSelectedId} />
+                 : <p className="map-loading">{loadError ?? "Loading the board…"}</p>}
+        </Suspense>
+      ) : (
       <main className="board">
         <aside className="col col--left">
           <section aria-labelledby="new-report">
@@ -234,6 +260,7 @@ export function App() {
           </ol>
         </aside>
       </main>
+      )}
 
       <footer className="footer">
         Synthetic demo data, created and labeled by the AidRoute team. Every dispatch needs a human approval.

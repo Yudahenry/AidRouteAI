@@ -8,6 +8,9 @@ export interface Actions {
   acceptMerge: (clusterId: string) => void;
   dismissMerge: (clusterId: string) => void;
   busy: Set<string>;
+  /** Shared with the 3D map, so switching views keeps the same incident in focus. */
+  selectedId: string | null;
+  select: (clusterId: string) => void;
 }
 
 function AiMark() {
@@ -48,7 +51,8 @@ export function IncidentCard({ cluster, plan, actions, isNew }: {
   const llm = cluster.summary_source === "llm";
   const negations = cluster.reports.flatMap((r) => r.negation_hits);
   return (
-    <article className={`incident incident--${PRIORITY_LABEL[cluster.priority].toLowerCase()}${isNew ? " is-new" : ""}`}
+    <article id={`cluster-${cluster.id}`} onClick={() => actions.select(cluster.id)}
+             className={`incident incident--${PRIORITY_LABEL[cluster.priority].toLowerCase()}${isNew ? " is-new" : ""}${actions.selectedId === cluster.id ? " is-selected" : ""}`}
              aria-label={`${PRIORITY_NAME[cluster.priority]} incident, ${place(cluster.location_key)}`}>
       <header className="incident-head">
         <span className="prio">{PRIORITY_LABEL[cluster.priority]}</span>

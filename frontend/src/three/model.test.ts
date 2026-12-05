@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Cluster, MapLocation, Plan, Post, State } from "../types";
-import { toSituationModel } from "./model";
+import { FAN_RADIUS, pillarHeight, toSituationModel } from "./model";
 
 const RIVERSIDE: MapLocation = { key: "riverside", name: "Riverside", x: -120, z: 60, elevation: 2, terrain: "river" };
 const NORTH: MapLocation = { key: "north_district", name: "North District", x: -60, z: -300, elevation: 8, terrain: "lowland" };
@@ -95,5 +95,48 @@ describe("toSituationModel", () => {
       cluster({ id: "u", location: null, location_key: null }),
     ], [plan({ id: "ok", cluster_id: "a", status: "APPROVED" })]));
     expect(m.ariaLabel).toBe("2 P0 incidents, 1 P1, 0 P2, 1 merge suggestion, 1 approved dispatch, 0 draft dispatches, 1 incident without a location.");
+  });
+});
+
+describe("placement", () => {
+  it("fans out clusters that share a location so no pillar hides another", () => {
+    const m = toSituationModel(state([cluster({ id: "a" }), cluster({ id: "b" }), cluster({ id: "c" })]));
+    const keys = m.pillars.map((p) => `${Math.round(p.position.x)},${Math.round(p.position.z)}`);
+    expect(new Set(keys).size).toBe(3);
+    for (const p of m.pillars) {
+      expect(Math.hypot(p.position.x - RIVERSIDE.x, p.position.z - RIVERSIDE.z)).toBeCloseTo(FAN_RADIUS, 5);
+    }
+  });
+
+  it("puts a lone cluster exactly on its location", () => {
+    const m = toSituationModel(state([cluster({ id: "a" })]));
+    expect(m.pillars[0]?.position).toEqual({ x: RIVERSIDE.x, z: RIVERSIDE.z });
+  });
+
+  it("routes start at the depot and end at the pillar's fanned-out position", () => {
+    const m = toSituationModel(state([cluster({ id: "a" }), cluster({ id: "b" })], [plan({ id: "d", cluster_id: "b" })]));
+    const b = m.pillars.find((p) => p.clusterId === "b");
+    const depot = m.depots.find((d) => d.name === "North Post");
+    expect(m.proposed[0]?.toPoint).toEqual(b?.position);
+    expect(m.proposed[0]?.fromPoint).toEqual(depot?.position);
+  });
+});
+
+describe("pillarHeight", () => {
+  it("uses a sqrt scale clamped to 8-120 so a large camp does not dwarf a family", () => {
+    expect(pillarHeight(0)).toBe(8);
+    expect(pillarHeight(25)).toBe(50);
+    expect(pillarHeight(100)).toBe(100);
+    expect(pillarHeight(10_000)).toBe(120);
+    expect(pillarHeight(15)).toBeGreaterThan(pillarHeight(8));
+  });
+});
+
+describe("peopleText", () => {
+  it("reads exactly like the 2D board", async () => {
+    const { peopleText } = await import("./model");
+    expect(peopleText({ kind: "known", min: 6, max: 6 })).toBe("6 people");
+    expect(peopleText({ kind: "known", min: 8, max: 15 })).toBe("8–15 people");
+    expect(peopleText({ kind: "unknown" })).toBe("People count unknown");
   });
 });
