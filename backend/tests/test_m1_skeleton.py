@@ -99,3 +99,23 @@ def test_unhandled_error_is_500_with_cors_and_envelope(client):
     r = client.get("/v1/_boom", headers={"Origin": "http://localhost:5173"})
     assert r.status_code == 500 and r.json()["error"]["code"] == "INTERNAL_ERROR"
     assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_demo_seed_in_parallel_matches_one_by_one_submission(client):
+    import json as _json
+    from app.config import get_settings
+    reports = _json.loads((get_settings().data_dir / "demo_scenario.json").read_text(encoding="utf-8"))["reports"]
+
+    def snapshot(h):
+        s = client.get("/v1/state", headers=h).json()
+        clusters = sorted((c["priority"], c["location_key"] or "", c["verification_status"], c["min_people"] or 0,
+                           c["max_people"] or 0, len(c["reports"])) for c in s["clusters"])
+        plans = sorted((p["item"], p["quantity"], p["status"]) for p in s["plans"])
+        return clusters, plans
+
+    seq = new_session()
+    for r in reports:
+        assert client.post("/v1/reports", headers=seq, json=r).status_code == 200
+    par = new_session()
+    assert client.post("/v1/demo/seed", headers=par).json() == {"submitted": len(reports)}
+    assert snapshot(par) == snapshot(seq)

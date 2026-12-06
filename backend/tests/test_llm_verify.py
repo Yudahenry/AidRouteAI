@@ -124,3 +124,11 @@ def test_unavailable_message_names_each_model_status(fake_llm):
     fake_llm(httpx.Response(402), httpx.Response(402))
     with pytest.raises(llm.LLMUnavailable, match="primary-model 402, fallback-model 402"):
         llm.chat_json("s", "u", VerifyOutput)
+
+
+def test_model_with_402_is_skipped_on_the_next_call(fake_llm):
+    fake = fake_llm(httpx.Response(402), reply(json.dumps(GOOD)), reply(json.dumps(GOOD)))
+    llm.chat_json("s", "u", VerifyOutput)
+    _, meta = llm.chat_json("s", "u", VerifyOutput)
+    assert [c["model"] for c in fake.calls] == ["primary-model", "fallback-model", "fallback-model"]
+    assert meta["attempts"][0] == {"model": "primary-model", "ok": False, "error": "skipped", "status": None, "ms": 0}

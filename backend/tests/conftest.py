@@ -12,6 +12,7 @@ os.environ["OPENROUTER_API_KEY"] = ""  # beats a real key in ../.env: tests neve
 
 from app.config import get_settings  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.pipeline import llm as llm_module  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -59,6 +60,7 @@ def fake_llm(monkeypatch):
     monkeypatch.setattr(s, "openrouter_api_key", "test-key")
     monkeypatch.setattr(s, "openrouter_model", "primary-model")
     monkeypatch.setattr(s, "openrouter_fallback_model", "fallback-model")
+    monkeypatch.setattr(llm_module, "_skip_until", {})
 
     from app.pipeline import llm
 

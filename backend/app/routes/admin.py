@@ -32,5 +32,4 @@ def demo_seed(sid: uuid.UUID = Depends(require_session)) -> dict:
     from ..pipeline import flow
 
     scenario = json.loads((get_settings().data_dir / "demo_scenario.json").read_text(encoding="utf-8"))
-    results = [flow.submit_report(sid, r["text"], r["source"]) for r in scenario["reports"]]
-    return {"submitted": len(results)}
+    return {"submitted": flow.submit_batch(sid, scenario["reports"])}

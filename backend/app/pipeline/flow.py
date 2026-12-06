@@ -4,6 +4,7 @@ The LLM can take seconds; holding a row/advisory lock or a pool connection that 
 stall the session, so the LLM call sits between two short transactions.
 """
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 from .. import db
 from ..session import outage
@@ -31,6 +32,29 @@ def submit_report(sid: uuid.UUID, text: str, source: str) -> dict:
     with db.tx() as conn:
         return {"report": store.fetch_report(conn, sid, rid), "cluster": store.fetch_cluster(conn, sid, cid),
                 "plan": plan}
+
+
+def submit_batch(sid: uuid.UUID, reports: list[dict], workers: int = 6) -> int:
+    """Ingest reports in order (dedup depends on what came before), then verify and plan each
+    touched cluster once, several clusters at a time: the LLM wait overlaps instead of adding up."""
+    touched: dict = {}  # cluster id -> last report id, in first-seen order
+    for r in reports:
+        with db.tx() as conn:
+            store.lock_session(conn, sid)
+            ensure_posts_seeded(conn, sid)
+            rid, cid = store.ingest_report(conn, sid, r["text"], r["source"])
+        touched[cid] = rid
+
+    def finish(cid, rid) -> None:
+        with db.tx() as conn:
+            texts = store.cluster_texts(conn, sid, cid)
+        verify_cluster(sid, cid, texts, rid)
+        plan_cluster(sid, cid)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for f in [pool.submit(finish, cid, rid) for cid, rid in touched.items()]:
+            f.result()  # re-raise the first failure
+    return len(reports)
 
 
 def unmerge(sid: uuid.UUID, rid) -> dict:

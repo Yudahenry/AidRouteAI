@@ -15,6 +15,8 @@ log = logging.getLogger("aidroute.llm")
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_S = 12.0
+SKIP_S = 60.0  # a model that answered 401/402/403 is skipped this long: retrying cannot succeed sooner
+_skip_until: dict[str, float] = {}
 MAX_TOKENS = 1024  # caps the cost OpenRouter reserves per call: without it a low balance gets 402 on every call
 _transport: httpx.BaseTransport | None = None  # tests swap in httpx.MockTransport
 
@@ -41,6 +43,9 @@ def complete(payload: dict) -> tuple[dict, dict]:
         raise LLMUnavailable("LLM not configured")
     attempts: list[dict] = []
     for model in filter(None, dict.fromkeys([s.openrouter_model, s.openrouter_fallback_model])):
+        if _skip_until.get(model, 0) > time.monotonic():
+            attempts.append({"model": model, "ok": False, "error": "skipped", "status": None, "ms": 0})
+            continue
         t0 = time.perf_counter()
         try:
             data = _post(model, payload)
@@ -50,6 +55,8 @@ def complete(payload: dict) -> tuple[dict, dict]:
             return data, {"model": model, "attempts": attempts}
         except (httpx.HTTPError, ValueError) as e:  # timeout, connect, 4xx/5xx/429, bad JSON body
             status = e.response.status_code if isinstance(e, httpx.HTTPStatusError) else None
+            if status in (401, 402, 403):  # key, credit or access problem
+                _skip_until[model] = time.monotonic() + SKIP_S
             attempts.append({"model": model, "ok": False, "error": type(e).__name__, "status": status,
                              "ms": round((time.perf_counter() - t0) * 1000)})
             log.warning("llm call failed", extra={"fields": {"model": model, "error": type(e).__name__, "status": status}})
