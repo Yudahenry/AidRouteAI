@@ -6,7 +6,7 @@ from conftest import new_session
 def test_health_reports_db_and_llm_mode(client):
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "db": "ok", "llm_mode": "outage"}  # no GROQ key in tests
+    assert r.json() == {"status": "ok", "db": "ok", "llm_mode": "outage"}  # no OpenRouter key in tests
 
 
 def test_missing_session_header_is_rejected_with_stable_code(client):

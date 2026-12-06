@@ -70,10 +70,10 @@ def _post_id(client, h, name, item):
                 if p["name"] == name and p["item"] == item)
 
 
-def test_agent_plan_uses_tools_and_is_traced(client, session_headers, groq):
+def test_agent_plan_uses_tools_and_is_traced(client, session_headers, fake_llm):
     h = session_headers
     boats = _post_id(client, h, "Riverside Depot", "rescue_boats")
-    fake = groq(
+    fake = fake_llm(
         VERIFY_OK,
         tool_call("get_cluster", {}),
         tool_call("estimate_need", {"item": "rescue_boats"}),
@@ -94,11 +94,11 @@ def test_agent_plan_uses_tools_and_is_traced(client, session_headers, groq):
     assert stock == 4  # drafting never moves stock
 
 
-def test_agent_violation_twice_falls_back_to_rule_plan(client, session_headers, groq):
+def test_agent_violation_twice_falls_back_to_rule_plan(client, session_headers, fake_llm):
     h = session_headers
     boats = _post_id(client, h, "Riverside Depot", "rescue_boats")
     too_many = {"post_id": boats, "item": "rescue_boats", "quantity": 99, "rationale": "lots", "assumptions": []}
-    fake = groq(VERIFY_OK, tool_call("propose_plan", too_many), tool_call("propose_plan", too_many, "c2"))
+    fake = fake_llm(VERIFY_OK, tool_call("propose_plan", too_many), tool_call("propose_plan", too_many, "c2"))
     plan = submit(client, h, "Riverside: 8 to 15 people trapped on a shop roof, need rescue.")["plan"]
     assert plan["planner_mode"] == "rule" and plan["quantity"] == 2
     assert "exceeds" in fake.calls[2]["messages"][-1]["content"]  # violation fed back once
@@ -106,22 +106,22 @@ def test_agent_violation_twice_falls_back_to_rule_plan(client, session_headers, 
     assert len([t for t in rejected if t["output"].get("violations")]) == 2
 
 
-def test_llm_down_still_gives_p0_a_draft(client, session_headers, groq):
-    groq(httpx.Response(500), httpx.Response(500), httpx.Response(503), httpx.Response(503))
+def test_llm_down_still_gives_p0_a_draft(client, session_headers, fake_llm):
+    fake_llm(httpx.Response(500), httpx.Response(500), httpx.Response(503), httpx.Response(503))
     out = submit(client, session_headers, "Riverside: 8 to 15 people trapped on a shop roof, need rescue.")
     assert out["cluster"]["verification_status"] == "UNVERIFIED_DRAFT"
     assert out["plan"]["planner_mode"] == "rule" and out["plan"]["status"] == "DRAFT"
 
 
-def test_outage_gives_p0_a_rule_draft_without_llm(client, session_headers, groq):
-    fake = groq()
+def test_outage_gives_p0_a_rule_draft_without_llm(client, session_headers, fake_llm):
+    fake = fake_llm()
     client.post("/v1/outage/toggle", headers=session_headers)
     out = submit(client, session_headers, "Riverside: 8 to 15 people trapped on a shop roof, need rescue.")
     assert out["plan"]["planner_mode"] == "rule" and fake.calls == []
 
 
-def test_p2_uses_rule_planner_only(client, session_headers, groq):
-    fake = groq(reply(json.dumps({"summary": "Harbor needs a generator."})))
+def test_p2_uses_rule_planner_only(client, session_headers, fake_llm):
+    fake = fake_llm(reply(json.dumps({"summary": "Harbor needs a generator."})))
     plan = submit(client, session_headers, "Harbor cold storage needs a generator.")["plan"]
     assert plan["planner_mode"] == "rule" and plan["item"] == "power_generators"
     assert len(fake.calls) == 1  # verify only

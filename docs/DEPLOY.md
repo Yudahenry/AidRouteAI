@@ -10,7 +10,7 @@ Three separate pieces: **database** (Neon Postgres), **backend** (Render, Docker
 
 ## 2. Backend — Render
 1. Render → New → Blueprint → this repo. It reads `render.yaml`.
-2. Fill the secret env vars: `DATABASE_URL` (Neon direct URL), `GROQ_API_KEY`, `ALLOWED_ORIGINS`
+2. Fill the secret env vars: `DATABASE_URL` (Neon direct URL), `OPENROUTER_API_KEY`, `ALLOWED_ORIGINS`
    (set after step 3; `https://<your-app>.vercel.app`).
 3. Check: `curl https://<api>.onrender.com/health` → `{"status":"ok","db":"ok","llm_mode":"live"}`.
 4. Check concurrency on the live API: `python scripts/concurrency_test.py --api https://<api>.onrender.com`.

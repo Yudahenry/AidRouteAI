@@ -23,7 +23,7 @@ flowchart LR
         F1["F1 Gate<br/>negation-aware, deterministic"]
         F2["F2 Dedup<br/>P0 never auto-merged"]
         F3["F3 Verify<br/>LLM summary, status by code"]
-        F4["F4 Planner agent<br/>Groq tool calling"]
+        F4["F4 Planner agent<br/>OpenRouter tool calling"]
         G{{"Guardrails<br/>deterministic"}}
         R["Rule planner<br/>fallback"]
         F5["F5 Human approve<br/>idempotent, row locks"]
@@ -31,7 +31,7 @@ flowchart LR
     subgraph DB["database/ — PostgreSQL (Neon)"]
         T[(raw_reports · incident_clusters<br/>relief_posts · dispatch_plans · agent_traces)]
     end
-    GROQ[[Groq API<br/>primary → fallback model]]
+    LLM[[OpenRouter API<br/>primary → fallback model]]
 
     UI -- "X-Session-ID" --> F1 --> F2 --> F3 --> F4 --> G
     G -- "violation ×2 / LLM down / outage / P2" --> R
@@ -39,8 +39,8 @@ flowchart LR
     R --> DRAFT
     DRAFT --> UI
     UI -- "Approve + Idempotency-Key" --> F5
-    F3 -. JSON .-> GROQ
-    F4 -. tools .-> GROQ
+    F3 -. JSON .-> LLM
+    F4 -. tools .-> LLM
     F1 & F2 & F3 & F4 & G & F5 -- "F6 traces" --> T
 ```
 
@@ -59,7 +59,7 @@ Shared synthetic data lives in [`data/`](data); evaluation in [`eval/`](eval); o
 **Technical architecture & engineering depth.**
 - Invariants are enforced by PostgreSQL, not only by code: `quantity >= 0`, people stored as a valid range, `UNIQUE (session_id, idempotency_key)`, and a trigger that makes plan status forward-only (`DRAFT → APPROVED | REJECTED`).
 - The approve transaction locks plan and post rows with `SELECT … FOR UPDATE`, replays stored responses per idempotency key, and handles the concurrent-commit race. A 20-request concurrency test proves stock is cut exactly once ([output below](#concurrency-test)).
-- The LLM never runs inside a transaction. Gate and dedup commit first, the LLM call follows with no lock held, and a second short transaction applies the result. A 12 s Groq call cannot stall a session.
+- The LLM never runs inside a transaction. Gate and dedup commit first, the LLM call follows with no lock held, and a second short transaction applies the result. A 12 s LLM call cannot stall a session.
 - A layered failure chain: primary model, then fallback model, then one JSON-repair call, then a deterministic fallback.
 
 **Innovation & originality.**
@@ -84,7 +84,7 @@ Shared synthetic data lives in [`data/`](data); evaluation in [`eval/`](eval); o
 | **F1** Gate | [`gate.py`](backend/app/pipeline/gate.py) | no | Splits text into clauses; a clause with a negation pattern (`no one`, `nobody`, `not injured`, `everyone is safe`, `don't need`, `no evacuation`, …) cannot trigger a priority keyword or a need. Critical keywords → `P0_CRITICAL`; injured / no water / no food / shelter / ≥ 50 people → `P1_HIGH`; else `P2_STANDARD`. Normalizes location via a synthetic gazetteer, needs via keyword map, people as a range (families ×3–×5, "dozens" 24–60). Flags incomplete reports. |
 | **F2** Dedup | [`dedup.py`](backend/app/pipeline/dedup.py) | no | Candidates: same session, same `location_key`, overlapping need, last 6 h. Jaccard similarity on stopword-free tokens (counts ignored, because duplicates often disagree on numbers). If either side is P0 → new cluster + merge **suggestion**. Otherwise merge at similarity ≥ `DEDUP_THRESHOLD` (0.35, tuned on the calibration set only). Ranges are min of mins / max of maxes. |
 | **F3** Verify | [`verify.py`](backend/app/pipeline/verify.py), [`llm.py`](backend/app/pipeline/llm.py) | yes | LLM writes a one-sentence neutral summary and up to 3 field-check questions; reports are passed as untrusted `<report>` data. Status is computed by code: `CORROBORATED` (≥ 2 sources), `SINGLE_SOURCE_READY`, `NEEDS_FIELD_CHECK` (missing location/needs), `UNVERIFIED_DRAFT` (LLM unavailable or outage, summary = first 140 chars). |
-| **F4** Planner | [`planner.py`](backend/app/pipeline/planner.py), [`tools.py`](backend/app/pipeline/tools.py), [`rule_planner.py`](backend/app/pipeline/rule_planner.py) | yes (P0/P1) | Groq tool calling, max 6 iterations, 4 read-only session-scoped tools: `get_cluster`, `find_posts_with_item`, `estimate_need`, `propose_plan`. Guardrails: item in catalog, item serves a cluster need, post belongs to session, 0 < qty ≤ stock, P0 covers the `max_people` estimate. One retry with the violation fed back, then the rule planner. Guardrails are re-checked under lock with fresh stock before the DRAFT is stored. |
+| **F4** Planner | [`planner.py`](backend/app/pipeline/planner.py), [`tools.py`](backend/app/pipeline/tools.py), [`rule_planner.py`](backend/app/pipeline/rule_planner.py) | yes (P0/P1) | OpenRouter tool calling, max 6 iterations, 4 read-only session-scoped tools: `get_cluster`, `find_posts_with_item`, `estimate_need`, `propose_plan`. Guardrails: item in catalog, item serves a cluster need, post belongs to session, 0 < qty ≤ stock, P0 covers the `max_people` estimate. One retry with the violation fed back, then the rule planner. Guardrails are re-checked under lock with fresh stock before the DRAFT is stored. |
 | **F5** Approve | [`dispatch.py`](backend/app/routes/dispatch.py) | no | The only place stock moves. See [approve transaction](#approve-transaction). |
 | **F6** Observability | [`traces.py`](backend/app/pipeline/traces.py), [`logging.py`](backend/app/logging.py) | — | Every stage writes `agent_traces` (stage, model, tool, input, output, latency, error). JSON logs with `request_id`, hashed session id, route, status, duration. `GET /health` runs `SELECT 1` and reports LLM mode. |
 
@@ -128,7 +128,7 @@ Requirements: Docker, Python 3.11+, Node 22+.
 
 ```bash
 git clone https://github.com/Yudahenry/AidRouteAI.git && cd AidRouteAI
-cp .env.example .env              # add GROQ_API_KEY to use the LLM; without it the app runs in rule-fallback mode
+cp .env.example .env              # add OPENROUTER_API_KEY to use the LLM; without it the app runs in rule-fallback mode
 docker compose up -d --build      # Postgres + API on http://localhost:8000
 curl http://localhost:8000/health
 
@@ -148,7 +148,7 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-Other scripts: `python eval/run_eval.py` (evaluation), `python scripts/concurrency_test.py` (needs the API running), `python scripts/llm_smoke.py` (one live Groq call). Deployment: [docs/DEPLOY.md](docs/DEPLOY.md).
+Other scripts: `python eval/run_eval.py` (evaluation), `python scripts/concurrency_test.py` (needs the API running), `python scripts/llm_smoke.py` (one live OpenRouter call). Deployment: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Evaluation
 
@@ -252,7 +252,7 @@ The console has a second view: **2D board | 3D map**. The map is another way to 
 - [FastAPI](https://fastapi.tiangolo.com/) (MIT), [Starlette](https://www.starlette.io/) (BSD-3) and [Uvicorn](https://www.uvicorn.org/) (BSD-3): API framework and server.
 - [Pydantic](https://docs.pydantic.dev/) and pydantic-settings (MIT): validation and settings.
 - [psycopg 3 and psycopg_pool](https://www.psycopg.org/) (LGPL-3.0): PostgreSQL driver and connection pool.
-- [HTTPX](https://www.python-httpx.org/) (BSD-3): Groq HTTP client and test transport.
+- [HTTPX](https://www.python-httpx.org/) (BSD-3): OpenRouter HTTP client and test transport.
 - [pytest](https://pytest.org/) (MIT): tests.
 - [PostgreSQL](https://www.postgresql.org/) (PostgreSQL License) and the `postgres:16-alpine` Docker image: database.
 - [React and React DOM](https://react.dev/) (MIT), [Vite](https://vite.dev/) and @vitejs/plugin-react (MIT), [TypeScript](https://www.typescriptlang.org/) (Apache-2.0): console.
@@ -261,10 +261,10 @@ The console has a second view: **2D board | 3D map**. The map is another way to 
 - [Public Sans](https://public-sans.digital.gov/) by the U.S. Web Design System (SIL Open Font License 1.1), via [@fontsource/public-sans](https://fontsource.org/fonts/public-sans) (MIT): typeface.
 
 **APIs and models**
-- [Groq](https://groq.com/) API (OpenAI-compatible chat completions with tool calling).
+- [OpenRouter](https://openrouter.ai/) API (OpenAI-compatible chat completions with tool calling).
 - Models, configured via env:
-  - `openai/gpt-oss-120b` (OpenAI, Apache-2.0), primary;
-  - `llama-3.3-70b-versatile` (Meta Llama 3.3 Community License), fallback.
+  - `google/gemini-3.8-flash` (Google Gemini 3.8 Flash, proprietary API), primary;
+  - `qwen/qwen4-35b-a3b` (Alibaba Qwen team, open weights; licence on the [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)), fallback.
 
 **Hosting:** [Neon](https://neon.tech/) (Postgres), [Render](https://render.com/) (API), [Vercel](https://vercel.com/) (console).
 

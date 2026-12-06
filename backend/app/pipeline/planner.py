@@ -1,4 +1,4 @@
-"""F4 — dispatch planner agent (Groq tool calling) behind deterministic guardrails.
+"""F4 — dispatch planner agent (OpenRouter tool calling) behind deterministic guardrails.
 
 LLM plans, deterministic rules guard, a human decides:
 - the agent may only read through 4 session-scoped tools and propose a DRAFT;

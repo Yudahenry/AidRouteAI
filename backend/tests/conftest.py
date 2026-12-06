@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 # Tests need a real Postgres: the invariants under test live in the schema.
 os.environ.setdefault("DATABASE_URL", os.environ.get("TEST_DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/aidroute_test"))
-os.environ.setdefault("GROQ_API_KEY", "")
+os.environ["OPENROUTER_API_KEY"] = ""  # beats a real key in ../.env: tests never call the live API
 
 from app.config import get_settings  # noqa: E402
 from app.main import create_app  # noqa: E402
@@ -34,8 +34,8 @@ def reply(content: str) -> httpx.Response:
     return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": content}}]})
 
 
-class FakeGroq:
-    """Scripted Groq: one handler per expected call, records model + messages of each call."""
+class FakeLLM:
+    """Scripted OpenRouter: one handler per expected call, records model + messages of each call."""
 
     def __init__(self, *handlers):
         self.handlers = list(handlers)
@@ -45,7 +45,7 @@ class FakeGroq:
         body = json.loads(request.content)
         self.calls.append(body)
         assert request.headers["authorization"] == "Bearer test-key"
-        if not self.handlers:  # unscripted call: behave like a Groq outage
+        if not self.handlers:  # unscripted call: behave like an LLM outage
             return httpx.Response(503)
         handler = self.handlers.pop(0)
         if isinstance(handler, Exception):
@@ -54,16 +54,16 @@ class FakeGroq:
 
 
 @pytest.fixture
-def groq(monkeypatch):
+def fake_llm(monkeypatch):
     s = get_settings()
-    monkeypatch.setattr(s, "groq_api_key", "test-key")
-    monkeypatch.setattr(s, "groq_model", "primary-model")
-    monkeypatch.setattr(s, "groq_fallback_model", "fallback-model")
+    monkeypatch.setattr(s, "openrouter_api_key", "test-key")
+    monkeypatch.setattr(s, "openrouter_model", "primary-model")
+    monkeypatch.setattr(s, "openrouter_fallback_model", "fallback-model")
 
     from app.pipeline import llm
 
     def install(*handlers):
-        fake = FakeGroq(*handlers)
+        fake = FakeLLM(*handlers)
         monkeypatch.setattr(llm, "_transport", httpx.MockTransport(fake))
         return fake
     return install

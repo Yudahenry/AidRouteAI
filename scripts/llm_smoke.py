@@ -1,4 +1,4 @@
-"""One live Groq call through the real chain (primary -> fallback -> repair). Needs GROQ_* in .env.
+"""One live OpenRouter call through the real chain (primary -> fallback -> repair). Needs OPENROUTER_* in .env.
 
     python scripts/llm_smoke.py
 """

@@ -11,12 +11,12 @@ services:
     envVars:
       - key: DATABASE_URL          # Neon DIRECT (non-pooler) URL, with ?sslmode=require
         sync: false
-      - key: GROQ_API_KEY
+      - key: OPENROUTER_API_KEY
         sync: false
-      - key: GROQ_MODEL
-        value: openai/gpt-oss-120b
-      - key: GROQ_FALLBACK_MODEL
-        value: llama-3.3-70b-versatile
+      - key: OPENROUTER_MODEL
+        value: google/gemini-3.8-flash
+      - key: OPENROUTER_FALLBACK_MODEL
+        value: qwen/qwen4-35b-a3b
       - key: ALLOWED_ORIGINS       # the Vercel URL of the frontend, comma-separated if several
         sync: false
       - key: DEDUP_THRESHOLD

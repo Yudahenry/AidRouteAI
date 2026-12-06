@@ -1,6 +1,6 @@
-"""Groq client (OpenAI-compatible): primary model -> fallback model -> one JSON repair -> LLMUnavailable.
+"""OpenRouter client (OpenAI-compatible): primary model -> fallback model -> one JSON repair -> LLMUnavailable.
 
-Model names come only from env (GROQ_MODEL, GROQ_FALLBACK_MODEL). The API key is never logged.
+Model names come only from env (OPENROUTER_MODEL, OPENROUTER_FALLBACK_MODEL). The API key is never logged.
 """
 import json
 import logging
@@ -27,7 +27,7 @@ class LLMUnavailable(Exception):
 def _post(model: str, payload: dict) -> dict:
     s = get_settings()
     with httpx.Client(timeout=TIMEOUT_S, transport=_transport) as client:
-        resp = client.post(OPENROUTER_URL, headers={"Authorization": f"Bearer {s.effective_api_key}"},
+        resp = client.post(OPENROUTER_URL, headers={"Authorization": f"Bearer {s.openrouter_api_key}"},
                            json={**payload, "model": model})
         resp.raise_for_status()
         return resp.json()
@@ -39,7 +39,7 @@ def complete(payload: dict) -> tuple[dict, dict]:
     if not s.llm_configured:
         raise LLMUnavailable("LLM not configured")
     attempts: list[dict] = []
-    for model in filter(None, dict.fromkeys([s.effective_model, s.effective_fallback_model])):
+    for model in filter(None, dict.fromkeys([s.openrouter_model, s.openrouter_fallback_model])):
         t0 = time.perf_counter()
         try:
             data = _post(model, payload)
