@@ -164,7 +164,7 @@ export function App() {
   }, [state]);
 
   return (
-    <div className="app">
+    <div className="app" data-testid="app" data-loaded={state ? "true" : "false"}>
       <header className="topbar">
         <h1>AidRoute AI</h1>
         <span className="muted small" title="Your demo data is isolated to this browser tab.">
