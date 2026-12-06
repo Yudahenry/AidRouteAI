@@ -13,7 +13,7 @@ from ..config import get_settings
 
 log = logging.getLogger("aidroute.llm")
 
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_S = 12.0
 _transport: httpx.BaseTransport | None = None  # tests swap in httpx.MockTransport
 
@@ -27,7 +27,7 @@ class LLMUnavailable(Exception):
 def _post(model: str, payload: dict) -> dict:
     s = get_settings()
     with httpx.Client(timeout=TIMEOUT_S, transport=_transport) as client:
-        resp = client.post(GROQ_URL, headers={"Authorization": f"Bearer {s.groq_api_key}"},
+        resp = client.post(OPENROUTER_URL, headers={"Authorization": f"Bearer {s.effective_api_key}"},
                            json={**payload, "model": model})
         resp.raise_for_status()
         return resp.json()
@@ -39,7 +39,7 @@ def complete(payload: dict) -> tuple[dict, dict]:
     if not s.llm_configured:
         raise LLMUnavailable("LLM not configured")
     attempts: list[dict] = []
-    for model in filter(None, dict.fromkeys([s.groq_model, s.groq_fallback_model])):
+    for model in filter(None, dict.fromkeys([s.effective_model, s.effective_fallback_model])):
         t0 = time.perf_counter()
         try:
             data = _post(model, payload)
