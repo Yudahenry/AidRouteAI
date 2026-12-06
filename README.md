@@ -6,8 +6,8 @@
 
 During a flood or an earthquake, relief coordinators receive hundreds of reports from hotlines, radio and SMS. Many describe the same incident; some say "no one is trapped"; some forget to say where they are. Two classic failures cost lives: a keyword filter escalates "no one is trapped" while a dedup step silently merges two different families on two different roofs into one. AidRoute triages every report, groups duplicates **without ever auto-merging a critical one**, drafts a dispatch with a tool-calling agent behind hard guardrails, and moves stock only when a person approves.
 
-- **Live demo:** _added after deployment_ (works in an incognito window; every browser tab gets its own isolated session)
-- **Demo video (2–4 min):** _added after recording_
+- **Live demo:** <https://aidrouteai.vercel.app> (works in an incognito window; every browser tab gets its own isolated session)
+- **Demo video:** [`docs/video/aidroute-demo.mp4`](docs/video/aidroute-demo.mp4) (78 s, silent walkthrough: triage, merge seam, double-tap approve, 3D map)
 - **Data:** all reports, places and stock levels are **synthetic, created and labeled by the AidRoute team**.
 
 ---
@@ -75,7 +75,7 @@ Shared synthetic data lives in [`data/`](data); evaluation in [`eval/`](eval); o
 
 **Execution & demo clarity.**
 - One-click demo scenario, an outage toggle in the header, and a live agent trace showing each stage, model, tool call, latency and error.
-- The test suite has 98 tests: 8 skeleton and demo, 41 gate, 18 dedup, 12 LLM/verify and 19 planner/approve.
+- The test suite has 105 tests: 10 skeleton and demo, 41 gate, 18 dedup, 14 LLM/verify and 22 planner/approve.
 
 ## Pipeline
 
@@ -154,7 +154,7 @@ Other scripts: `python eval/run_eval.py` (evaluation), `python scripts/concurren
 
 All data is **synthetic, created and labeled by the AidRoute team**.
 
-- The held-out set (60 reports, [`data/heldout_test_set.json`](data/heldout_test_set.json)) was committed on its own, in commit `d1ce120` "Add held-out test set (frozen)", before any gate, dedup or threshold code existed. It has not been edited since.
+- The held-out set (60 reports, [`data/heldout_test_set.json`](data/heldout_test_set.json)) was committed on its own, in commit `d1ce120` "Add held-out test set (frozen)", before the current gate, dedup and threshold code (`232e680`) existed. A first prototype commit (`c7e9051`) had an earlier gate and an earlier held-out file; both were replaced. The set has not been edited since `d1ce120`.
 - The dedup threshold was tuned only on the 40-report [calibration set](data/calibration_set.json); see [the sweep](eval/calibration_sweep.txt). False merges start at 0.25 and 0.30 is the edge, so 0.35 was chosen to keep a margin.
 - `eval/run_eval.py` refuses to sweep on the held-out set.
 

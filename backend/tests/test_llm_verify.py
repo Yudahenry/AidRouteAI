@@ -109,3 +109,18 @@ def test_outage_toggle_skips_llm(client, session_headers, fake_llm):
     c = post(client, session_headers, "Riverside: family of 5 trapped on roof, need rescue.", "hotline-1")["cluster"]
     assert c["verification_status"] == "UNVERIFIED_DRAFT" and fake.calls == []
     assert client.get("/v1/state", headers=session_headers).json()["outage"] is True
+
+
+def test_reply_without_choices_falls_back_and_caps_tokens(fake_llm):
+    # OpenRouter can answer 200 with an upstream error and no choices
+    fake = fake_llm(httpx.Response(200, json={"error": {"code": 502, "message": "upstream"}}), reply(json.dumps(GOOD)))
+    out, meta = llm.chat_json("s", "u", VerifyOutput)
+    assert out.summary == GOOD["summary"] and meta["model"] == "fallback-model"
+    assert meta["attempts"][0]["error"] == "ValueError"
+    assert all(c["max_tokens"] == llm.MAX_TOKENS for c in fake.calls)
+
+
+def test_unavailable_message_names_each_model_status(fake_llm):
+    fake_llm(httpx.Response(402), httpx.Response(402))
+    with pytest.raises(llm.LLMUnavailable, match="primary-model 402, fallback-model 402"):
+        llm.chat_json("s", "u", VerifyOutput)

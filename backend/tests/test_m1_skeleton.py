@@ -90,3 +90,12 @@ def test_state_attaches_map_location_to_clusters_and_posts(client, session_heade
     unplaced = [c for c in s["clusters"] if c["location_key"] is None]
     assert unplaced and all(c["location"] is None for c in unplaced)
     assert all(p["location"]["key"] == p["location_key"] for p in s["posts"])
+
+
+def test_unhandled_error_is_500_with_cors_and_envelope(client):
+    def boom():
+        raise RuntimeError("boom")
+    client.app.add_api_route("/v1/_boom", boom)
+    r = client.get("/v1/_boom", headers={"Origin": "http://localhost:5173"})
+    assert r.status_code == 500 and r.json()["error"]["code"] == "INTERNAL_ERROR"
+    assert r.headers["access-control-allow-origin"] == "http://localhost:5173"

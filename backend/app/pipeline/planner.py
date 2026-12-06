@@ -109,12 +109,15 @@ def run_agent(cluster: dict, posts: list[dict], traces: list[dict]) -> Proposal 
             messages += [{"role": "assistant", "content": msg.get("content") or ""},
                          {"role": "user", "content": "Use the tools, then call propose_plan."}]
             continue
-        messages.append({"role": "assistant", "content": msg.get("content"), "tool_calls": calls})
+        # keep reasoning fields: OpenRouter asks for them back on the next turn of a tool loop (Gemini 3)
+        messages.append({"role": "assistant", "content": msg.get("content"), "tool_calls": calls,
+                         **{k: msg[k] for k in ("reasoning", "reasoning_details") if msg.get(k)}})
         for call in calls:
             name = call["function"]["name"]
+            raw = call["function"].get("arguments") or "{}"
             try:
-                args = json.loads(call["function"].get("arguments") or "{}")
-            except ValueError:
+                args = raw if isinstance(raw, dict) else json.loads(raw)  # some providers send an object
+            except (TypeError, ValueError):
                 args = None
             if not isinstance(args, dict):
                 result = {"error": "arguments must be a JSON object"}
@@ -139,7 +142,7 @@ def run_agent(cluster: dict, posts: list[dict], traces: list[dict]) -> Proposal 
             traces.append({"stage": "planner", "model": meta["model"], "tool_name": name, "latency_ms": llm_ms,
                            "input": args or {}, "output": result})
             llm_ms = 0  # attribute the model latency to the first tool call of the turn only
-            messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result, default=str)})
+            messages.append({"role": "tool", "tool_call_id": call.get("id", ""), "content": json.dumps(result, default=str)})
     traces.append({"stage": "planner", "input": {}, "output": {"note": f"no plan after {MAX_TOOL_ITERATIONS} iterations"},
                    "latency_ms": 0})
     return None
@@ -147,8 +150,10 @@ def run_agent(cluster: dict, posts: list[dict], traces: list[dict]) -> Proposal 
 
 def _load(conn, sid, cid) -> tuple[dict | None, list[dict], bool]:
     cluster = conn.execute(
-        "SELECT id, priority, location_key, need_categories, min_people, max_people, verification_status, merged_into_id"
-        " FROM incident_clusters WHERE session_id = %s AND id = %s", (sid, cid)).fetchone()
+        "SELECT c.id, c.priority, c.location_key, c.need_categories, c.min_people, c.max_people,"
+        " c.verification_status, c.merged_into_id,"
+        " (SELECT string_agg(r.text, ' ') FROM raw_reports r WHERE r.cluster_id = c.id) AS report_text"
+        " FROM incident_clusters c WHERE c.session_id = %s AND c.id = %s", (sid, cid)).fetchone()
     posts = conn.execute("SELECT id, name, location_key, item, quantity FROM relief_posts WHERE session_id = %s",
                          (sid,)).fetchall()
     approved = conn.execute("SELECT 1 FROM dispatch_plans WHERE cluster_id = %s AND status = 'APPROVED' LIMIT 1",

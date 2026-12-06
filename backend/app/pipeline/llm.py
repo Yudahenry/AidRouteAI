@@ -15,6 +15,7 @@ log = logging.getLogger("aidroute.llm")
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_S = 12.0
+MAX_TOKENS = 1024  # caps the cost OpenRouter reserves per call: without it a low balance gets 402 on every call
 _transport: httpx.BaseTransport | None = None  # tests swap in httpx.MockTransport
 
 
@@ -28,7 +29,7 @@ def _post(model: str, payload: dict) -> dict:
     s = get_settings()
     with httpx.Client(timeout=TIMEOUT_S, transport=_transport) as client:
         resp = client.post(OPENROUTER_URL, headers={"Authorization": f"Bearer {s.openrouter_api_key}"},
-                           json={**payload, "model": model})
+                           json={"max_tokens": MAX_TOKENS, **payload, "model": model})
         resp.raise_for_status()
         return resp.json()
 
@@ -43,6 +44,8 @@ def complete(payload: dict) -> tuple[dict, dict]:
         t0 = time.perf_counter()
         try:
             data = _post(model, payload)
+            if not (data.get("choices") or [{}])[0].get("message"):  # 200 carrying an upstream error, or no choices
+                raise ValueError(f"no choices in reply: {str(data.get('error'))[:200]}")
             attempts.append({"model": model, "ok": True, "ms": round((time.perf_counter() - t0) * 1000)})
             return data, {"model": model, "attempts": attempts}
         except (httpx.HTTPError, ValueError) as e:  # timeout, connect, 4xx/5xx/429, bad JSON body
@@ -50,7 +53,8 @@ def complete(payload: dict) -> tuple[dict, dict]:
             attempts.append({"model": model, "ok": False, "error": type(e).__name__, "status": status,
                              "ms": round((time.perf_counter() - t0) * 1000)})
             log.warning("llm call failed", extra={"fields": {"model": model, "error": type(e).__name__, "status": status}})
-    raise LLMUnavailable("all models failed", attempts)
+    why = ", ".join(f"{a['model']} {a['status'] or a['error']}" for a in attempts)
+    raise LLMUnavailable(f"all models failed ({why})", attempts)
 
 
 def _content(data: dict) -> str:

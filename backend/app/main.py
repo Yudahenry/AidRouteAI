@@ -47,6 +47,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         status = 500
         try:
             response = await call_next(request)
+        except Exception:  # answered here, inside CORSMiddleware, so the browser can read the 500
+            log.exception("unhandled error")
+            response = _error(500, "INTERNAL_ERROR", "Unexpected server error.")
+        try:
             status = response.status_code
             response.headers["X-Request-ID"] = rid
             return response

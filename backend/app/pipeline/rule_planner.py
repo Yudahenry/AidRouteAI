@@ -1,14 +1,22 @@
 """Deterministic fallback planner: used for P2, in outage, when the LLM fails, or when the
 agent's proposals keep failing guardrails. Always produces a plan if any stock exists."""
+import re
+
 from .planner_types import Proposal
-from .tools import estimate_need, items_for_need, ratios
+from .tools import catalog, estimate_need, items_for_need, ratios
+
+
+def _fits(item: str, text: str) -> bool:
+    """An item with an 'only_if' pattern (boats: flood words) is tried last when the reports don't mention it."""
+    pattern = catalog()[item].get("only_if")
+    return not pattern or re.search(pattern, text, re.IGNORECASE) is not None
 
 
 def build_rule_plan(cluster: dict, posts: list[dict]) -> Proposal | None:
     needs = [n for n in ratios()["need_order"] if n in cluster["need_categories"]]
     partial: tuple[dict, dict] | None = None
     for need in needs:
-        for item in items_for_need(need):
+        for item in sorted(items_for_need(need), key=lambda i: not _fits(i, cluster.get("report_text") or "")):
             est = estimate_need(item, cluster["min_people"], cluster["max_people"], cluster["priority"])
             stocked = [p for p in posts if p["item"] == item and p["quantity"] > 0]
             stocked.sort(key=lambda p: (p["location_key"] != cluster["location_key"], -p["quantity"]))

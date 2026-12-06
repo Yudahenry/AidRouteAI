@@ -217,3 +217,29 @@ def test_approval_survives_merge_and_blocks_a_second_draft(client, session_heade
     assert [(p["id"], p["status"]) for p in plans if p["status"] == "APPROVED"] == [(b["plan"]["id"], "APPROVED")]
     assert not [p for p in plans if p["status"] == "DRAFT"], "a second draft would send the boats twice"
     assert _stock(client, h, b["plan"]["post_id"]) == before - b["plan"]["quantity"]
+
+
+def test_rule_plan_sends_rescue_team_not_boat_to_a_land_rescue():
+    teams = {"id": uuid.uuid4(), "name": "Central Clinic Store", "location_key": "central", "item": "rescue_teams",
+             "quantity": 3}
+    land = {**P0, "location_key": "north_district", "need_categories": ["rescue"], "max_people": 3,
+            "report_text": "North District: bridge collapsed, 3 people trapped under debris."}
+    assert build_rule_plan(land, [*POSTS, teams]).item == "rescue_teams"
+    flood = {**land, "report_text": "Family trapped on their roof, water rising."}
+    assert build_rule_plan(flood, [*POSTS, teams]).item == "rescue_boats"
+
+
+def test_agent_accepts_object_arguments_and_returns_reasoning(fake_llm):
+    from app.pipeline.planner import run_agent
+    boats = POSTS[1]
+    first = tool_call("get_cluster", {})
+    first_body = json.loads(first.content)
+    first_body["choices"][0]["message"]["reasoning_details"] = [{"type": "reasoning.encrypted", "data": "sig"}]
+    plan = {"post_id": str(boats["id"]), "item": "rescue_boats", "quantity": 2, "rationale": "boats for 15"}
+    second = httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c2", "type": "function", "function": {"name": "propose_plan", "arguments": plan}}]}}]})
+    fake = fake_llm(httpx.Response(200, json=first_body), second)
+    p = run_agent(P0, POSTS, [])
+    assert p is not None and p.item == "rescue_boats" and p.quantity == 2
+    assistant = next(m for m in fake.calls[1]["messages"] if m["role"] == "assistant")
+    assert assistant["reasoning_details"] == [{"type": "reasoning.encrypted", "data": "sig"}]
